@@ -1,0 +1,24 @@
+{
+  "proto": [
+    "tcp",
+    "udp",
+    "arp",
+    "unas",
+    "ospf"
+  ],
+  "service": [
+    "-",
+    "http",
+    "dns",
+    "smtp",
+    "ftp-data",
+    "ftp",
+    "ssh",
+    "pop3"
+  ],
+  "state": [
+    "FIN",
+    "INT",
+    "CON"
+  ]
+}
