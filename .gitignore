@@ -3,3 +3,6 @@ data/raw/
 __pycache__/
 .ipynb_checkpoints/
 data/processed/*.csv
+
+# Serialized model binaries: regenerate with scripts/train_final_models.py
+models/*.joblib
