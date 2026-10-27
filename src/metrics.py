@@ -46,3 +46,15 @@ def summary_metrics(y, scores, thr_cov, thr_bud):
             "alertas_falsas_100k": fpr_cov * 100_000,           # alertas falsas por 100 000 flujos normales
             "TPR@FPR0.01": tpr_bud,
             "FPR_bud": fpr_bud}                                 # en validación <= 0.01; en test, lo que salga
+
+def detection_by_family(families, scores, thr):          
+    """Tasa de detección por familia de ataque con un umbral fijo (score >= thr).
+    Excluye 'Normal': para esa clase la tasa equivaldría al FPR, que se reporta de forma global.
+    Devuelve una lista de dicts con familia, n (filas de esa familia) y deteccion."""
+    families = np.asarray(families)                      
+    pred = np.asarray(scores) >= thr
+    out = []
+    for fam in sorted(set(families) - {"Normal"}):
+        mask = families == fam                           
+        out.append({"familia": fam, "n": int(mask.sum()), "deteccion": pred[mask].mean()})
+    return out                                           
