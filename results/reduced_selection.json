@@ -1,0 +1,40 @@
+{
+  "commit": "65f5450",
+  "dirty": false,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "selection_seed": 42,
+  "selection_no_ttl": [
+    "sbytes",
+    "dbytes",
+    "dmean",
+    "tcprtt",
+    "rate",
+    "dinpkt",
+    "smean",
+    "dur"
+  ],
+  "selection_with_ttl": [
+    "sbytes",
+    "dbytes",
+    "sttl",
+    "ct_state_ttl",
+    "dttl",
+    "dmean",
+    "tcprtt",
+    "rate"
+  ],
+  "n_sub": 2000,
+  "k_rule": "menor k con AUC_RF(top8) - AUC_RF(topk) <= 0.01, train completo, validaci\u00f3n",
+  "auc_rf_full": {
+    "top4": 0.9706399855316435,
+    "top6": 0.9743590944439287,
+    "top8": 0.9751088173782524
+  },
+  "k_star": 4
+}
