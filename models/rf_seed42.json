@@ -1,0 +1,170 @@
+{
+  "model": "rf",
+  "estimator": "RandomForestClassifier",
+  "params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "seed": 42,
+  "training": {
+    "source": "data/processed/train_clean.csv",
+    "split": "src.classical_baseline.make_split(train_clean, seed): 80% train / 20% validation, stratified by attack_cat",
+    "n_train": 80648,
+    "n_val": 20163
+  },
+  "features": [
+    "dur",
+    "spkts",
+    "dpkts",
+    "sbytes",
+    "dbytes",
+    "rate",
+    "sttl",
+    "dttl",
+    "sload",
+    "dload",
+    "sloss",
+    "dloss",
+    "sinpkt",
+    "dinpkt",
+    "sjit",
+    "djit",
+    "swin",
+    "dwin",
+    "tcprtt",
+    "synack",
+    "ackdat",
+    "smean",
+    "dmean",
+    "trans_depth",
+    "response_body_len",
+    "ct_srv_src",
+    "ct_state_ttl",
+    "ct_dst_ltm",
+    "ct_src_dport_ltm",
+    "ct_dst_sport_ltm",
+    "ct_dst_src_ltm",
+    "is_ftp_login",
+    "ct_ftp_cmd",
+    "ct_flw_http_mthd",
+    "ct_src_ltm",
+    "ct_srv_dst",
+    "is_sm_ips_ports",
+    "proto_tcp",
+    "proto_udp",
+    "proto_arp",
+    "proto_unas",
+    "proto_ospf",
+    "proto_other",
+    "service_-",
+    "service_http",
+    "service_dns",
+    "service_smtp",
+    "service_ftp-data",
+    "service_ftp",
+    "service_ssh",
+    "service_pop3",
+    "service_other",
+    "state_FIN",
+    "state_INT",
+    "state_CON",
+    "state_other"
+  ],
+  "category_levels": {
+    "proto": [
+      "tcp",
+      "udp",
+      "arp",
+      "unas",
+      "ospf"
+    ],
+    "service": [
+      "-",
+      "http",
+      "dns",
+      "smtp",
+      "ftp-data",
+      "ftp",
+      "ssh",
+      "pop3"
+    ],
+    "state": [
+      "FIN",
+      "INT",
+      "CON"
+    ]
+  },
+  "decision_rule": "score = predict_proba(X)[:, 1]; a flow is flagged as an attack if score >= threshold",
+  "thresholds": {
+    "thr_cov": 0.495,
+    "fpr_cov": 0.085744701441982,
+    "tpr_cov": 0.9508646998982706,
+    "thr_bud": 0.885,
+    "fpr_bud": 0.00987128617052163,
+    "tpr_bud": 0.7465920651068159
+  },
+  "metrics": {
+    "val": {
+      "AUC": 0.9854594298762697,
+      "F1@0.5": 0.9318295239045813,
+      "TPR_cov": 0.9508646998982706,
+      "FPR@TPR0.95": 0.085744701441982,
+      "alertas_falsas_100k": 8574.4701441982,
+      "TPR@FPR0.01": 0.7465920651068159,
+      "FPR_bud": 0.00987128617052163
+    },
+    "test": {
+      "AUC": 0.9613684458529446,
+      "F1@0.5": 0.7976334427362238,
+      "TPR_cov": 0.9743387079776583,
+      "FPR@TPR0.95": 0.2661755094765611,
+      "alertas_falsas_100k": 26617.55094765611,
+      "TPR@FPR0.01": 0.7577194646432711,
+      "FPR_bud": 0.040995781593488205
+    },
+    "test_official": {
+      "AUC": 0.9785421353807704,
+      "F1@0.5": 0.892702063306681,
+      "TPR_cov": 0.9869407923762463,
+      "FPR@TPR0.95": 0.2768918918918919,
+      "alertas_falsas_100k": 27689.18918918919,
+      "TPR@FPR0.01": 0.8820038824671314,
+      "FPR_bud": 0.04718918918918919
+    }
+  },
+  "warning": "Thresholds were chosen on validation. On the clean test set the budget threshold gives FPR 0.041, not 0.01, because of train/test distribution shift.",
+  "fingerprint_val_sha256": "1407c1c5fc773877492f6a058c31198723c5f4a6230cd8bcee157f360ebb8acb",
+  "input_sha256": {
+    "train_clean.csv": "9a1989f4f8fd11c622eb839de31af124a9d7e2d68ee8fb9ddab716ba5ab18179",
+    "test.csv": "73ea6ca91d362e10f16d9a4b21e242dca7a2b72713f2eecf9c4d3bc779d708e5",
+    "test_official.csv": "17984946440034291c9a330f2f60a0e473b7e1b4167f5a3462d60fbccf37fe22"
+  },
+  "git": {
+    "commit": "a9bae4b84770cc1acf9f3db60dfa1cabfa16453d",
+    "dirty": false
+  },
+  "versions": {
+    "python": "3.14.8",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  }
+}
