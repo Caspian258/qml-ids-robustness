@@ -1,0 +1,12 @@
+{
+  "rule": "smallest L with mean val AUC >= best mean - 0.01",
+  "mean_auc": {
+    "1": 0.8129672393709025,
+    "2": 0.815009711573006,
+    "3": 0.8189540895232204
+  },
+  "L_selected": 1,
+  "any_hit_maxiter": false,
+  "commit": "ec0e26e",
+  "dirty": false
+}
