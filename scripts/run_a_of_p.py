@@ -14,6 +14,7 @@ la Fase 1; F1@0.5).
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -26,7 +27,7 @@ from qiskit_aer import AerSimulator
 from qiskit_ibm_runtime.fake_provider import FakeBrisbane
 from sklearn.metrics import f1_score, roc_auc_score
 
-from scripts.check_vqc_noise import CHUNK, INPUT_JSON, MODEL_JSON, load_val_subsample, score
+from scripts.check_vqc_noise import CHUNK, INPUT_JSON, MODEL_JSON, VAL_CSV, load_val_subsample, score
 from src.metrics import choose_thresholds, rates_at
 from src.mitigation import (apply_tensored, counts_to_probs, extrapolate, fold_global,
                             mitigate_readout, parity, readout_matrices)
@@ -69,9 +70,10 @@ def load_eval_set():
     # integridad (SHA-256 del CSV, tamaño, prevalencia, sin solapamiento con la validación)
     back = json.load(open(INPUT_JSON))
     ev = json.load(open(EVAL_JSON))["eval"]
-    assert sha256(ev["file"]) == ev["sha256"], f"{ev['file']} cambió desde build_eval_split.py"
+    assert os.path.basename(VAL_CSV) == ev["file"], f"el JSON apunta a {ev['file']}, no a {VAL_CSV}"
+    assert sha256(VAL_CSV) == ev["sha256"], f"{VAL_CSV} cambió desde build_eval_split.py"
     assert not set(ev["positions"]) & set(back["subsets"]["val"]["positions"]), "solapamiento con validación"
-    sub = pd.read_csv(ev["file"]).iloc[ev["positions"]]
+    sub = pd.read_csv(VAL_CSV).iloc[ev["positions"]]
     y = sub["label"].to_numpy()
     assert len(y) == ev["n"] and abs(y.mean() - ev["prevalence"]) < 1e-12
     return np.asarray(to_angles(sub, back["scaler"]), dtype=float), y, ev["sha256"]
