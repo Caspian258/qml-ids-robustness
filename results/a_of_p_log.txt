@@ -1,0 +1,49 @@
+[0a] cadena (112, 126, 125, 124); datos: validación 5000, evaluación 5000 (SHA de val.csv comprobado)
+[0b] Aer frente a multinomial (lam = 8.0, 200 filas): residuos media +0.024, desviación 0.939
+[0c] lam = 0 reproduce la Fase 1: AUC validación 0.812970; AUC ideal en evaluación 0.7993
+    lam = 0.0   exacto  F1_cov_R none 0.7110  F1@0.5 none 0.7306 / both-R 0.7306  (52 s)
+    lam = 0.5   exacto  F1_cov_R none 0.7110  F1@0.5 none 0.7327 / both-R 0.7293  (175 s)
+    lam = 1.0   exacto  F1_cov_R none 0.7106  F1@0.5 none 0.7340 / both-R 0.7287  (176 s)
+    lam = 2.0   exacto  F1_cov_R none 0.7110  F1@0.5 none 0.7365 / both-R 0.7269  (176 s)
+    lam = 4.0   exacto  F1_cov_R none 0.7105  F1@0.5 none 0.7453 / both-R 0.7205  (177 s)
+    lam = 8.0   exacto  F1_cov_R none 0.7117  F1@0.5 none 0.7567 / both-R 0.7126  (178 s)
+    lam = 16.0  exacto  F1_cov_R none 0.7102  F1@0.5 none 0.7572 / both-R 0.7074  (179 s)
+    lam = 24.0  exacto  F1_cov_R none 0.6751  F1@0.5 none 0.4521 / both-R 0.7050  (179 s)
+
+F1_cov_R (media de 5 semillas, 4096 shots)
+cfg   both/linear  both/richardson  none/-  readout/-  zne/linear  zne/richardson
+lam                                                                              
+0.0        0.7118           0.7126  0.7115     0.7115      0.7118          0.7126
+0.5        0.7120           0.7132  0.7117     0.7119      0.7118          0.7128
+1.0        0.7120           0.7128  0.7116     0.7118      0.7119          0.7124
+2.0        0.7114           0.7135  0.7111     0.7114      0.7108          0.7122
+4.0        0.7131           0.7144  0.7114     0.7127      0.7116          0.7114
+8.0        0.7141           0.7155  0.7097     0.7147      0.7093          0.7095
+16.0       0.7201           0.7075  0.6953     0.7219      0.6933          0.6876
+24.0       0.6720           0.6656  0.6545     0.6755      0.6526          0.6521
+
+F1_at_0.5 (media de 5 semillas, 4096 shots)
+cfg   both/linear  both/richardson  none/-  readout/-  zne/linear  zne/richardson
+lam                                                                              
+0.0        0.7294           0.7284  0.7300     0.7300      0.7294          0.7284
+0.5        0.7290           0.7264  0.7309     0.7285      0.7312          0.7274
+1.0        0.7273           0.7250  0.7325     0.7286      0.7307          0.7284
+2.0        0.7246           0.7219  0.7355     0.7263      0.7340          0.7296
+4.0        0.7261           0.7183  0.7431     0.7279      0.7389          0.7300
+8.0        0.7230           0.7089  0.7476     0.7252      0.7451          0.7314
+16.0       0.7069           0.6797  0.7048     0.7092      0.7053          0.6778
+24.0       0.6086           0.5875  0.5342     0.6160      0.5265          0.5404
+
+AUC (media de 5 semillas, 4096 shots)
+cfg   both/linear  both/richardson  none/-  readout/-  zne/linear  zne/richardson
+lam                                                                              
+0.0        0.7987           0.7979  0.7988     0.7988      0.7987          0.7979
+0.5        0.7988           0.7980  0.7988     0.7990      0.7986          0.7978
+1.0        0.7988           0.7985  0.7989     0.7992      0.7984          0.7981
+2.0        0.7989           0.7982  0.7985     0.7994      0.7980          0.7973
+4.0        0.7995           0.7982  0.7983     0.8001      0.7977          0.7964
+8.0        0.7992           0.7947  0.7946     0.7997      0.7942          0.7894
+16.0       0.7874           0.7672  0.7636     0.7894      0.7612          0.7379
+24.0       0.6730           0.6443  0.5839     0.6817      0.5778          0.5677
+
+Salidas: results/a_of_p_seeds.csv, results/a_of_p_run.json; 1303.5 s
