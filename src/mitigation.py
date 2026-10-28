@@ -1,7 +1,8 @@
 """Mitigación de error cuántico (decisión 6).
 
 Parte 1, lectura: inversión por qubit (tensored) con matrices estimadas por calibración.
-Parte 2, ZNE (plegado global + Richardson / lineal): se añade en el paso siguiente.
+Parte 2, ZNE: plegado global del circuito ya transpilado y extrapolación a ruido cero
+(Richardson, principal; ajuste lineal por mínimos cuadrados, secundaria).
 
 Convención de bits (la de Qiskit): el qubit lógico i se mide en el bit clásico i, y en las
 claves de `counts` el bit clásico 0 es el carácter de la derecha. El índice de un resultado en
@@ -72,3 +73,70 @@ def parity(probs, n):
     idx = np.arange(2 ** n)
     sign = 1 - 2 * (np.array([bin(k).count("1") for k in idx]) % 2)
     return np.atleast_2d(probs) @ sign
+
+
+# ---------------------------------------------------------------- Parte 2: ZNE
+
+def _inverse_isa(circ):
+    # _inverse_isa: inversa de un circuito ya transpilado, escrita solo con compuertas de la base
+    # del dispositivo para que el modelo de ruido les asigne su error:
+    # ecr y x son su propia inversa; rz(θ)^† = rz(-θ); sx^† = rz(π) · sx · rz(π) salvo fase global
+    inv = circ.copy_empty_like()
+    for inst in reversed(circ.data):
+        op, q = inst.operation, inst.qubits
+        if op.name in ("ecr", "x", "id"):
+            inv.append(op, q)
+        elif op.name == "rz":
+            inv.rz(-op.params[0], q[0])
+        elif op.name == "sx":
+            inv.rz(np.pi, q[0])
+            inv.sx(q[0])
+            inv.rz(np.pi, q[0])
+        else:
+            raise ValueError(f"compuerta no prevista al invertir: {op.name}")
+    return inv
+
+
+def fold_global(circ, c):
+    # fold_global: plegado global U -> U (U^† U)^k con c = 2k + 1 impar, sobre un circuito YA
+    # transpilado (no se vuelve a transpilar: el optimizador cancelaría U^† U). Las mediciones
+    # finales se separan y se añaden al final: el error de lectura no se amplifica
+    if c < 1 or c % 2 == 0:
+        raise ValueError(f"el factor de plegado debe ser impar y >= 1, no {c}")
+    body, meas = circ.copy_empty_like(), []
+    for inst in circ.data:
+        if inst.operation.name == "measure":
+            meas.append(inst)
+        elif inst.operation.name == "barrier":
+            continue
+        elif meas:
+            raise ValueError("hay compuertas después de una medición; no se puede plegar")
+        else:
+            body.append(inst.operation, inst.qubits, inst.clbits)
+    inv = _inverse_isa(body)
+    out = body.copy()
+    for _ in range((c - 1) // 2):
+        out.compose(inv, inplace=True)
+        out.compose(body, inplace=True)
+    for inst in meas:
+        out.append(inst.operation, inst.qubits, inst.clbits)
+    return out
+
+
+def zne_weights(factors, method):
+    # zne_weights: pesos w tales que el valor extrapolado a ruido cero es sum_j w_j y(c_j);
+    # "richardson": polinomio que pasa por todos los puntos (Lagrange evaluado en c = 0);
+    # "linear": intercepto del ajuste lineal por mínimos cuadrados.
+    # sqrt(sum w_j^2) es el factor que multiplica el error estándar con shots iguales por factor
+    c = np.asarray(factors, dtype=float)
+    if method == "richardson":
+        return np.array([np.prod([ck / (ck - cj) for ck in c if ck != cj]) for cj in c])
+    if method == "linear":
+        X = np.column_stack([np.ones_like(c), c])
+        return np.linalg.pinv(X)[0]
+    raise ValueError(f"método de extrapolación desconocido: {method}")
+
+
+def extrapolate(factors, values, method):
+    # extrapolate: valor a ruido cero; `values` tiene forma (len(factors), m), una fila por factor
+    return zne_weights(factors, method) @ np.asarray(values, dtype=float)
