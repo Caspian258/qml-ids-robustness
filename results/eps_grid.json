@@ -1,0 +1,19 @@
+{
+  "commit": "36edb1c",
+  "rule": "0 + 6 geometric values between first eps with ideal PGD ASR >= 0.05 and first with >= 0.95 (or max ASR)",
+  "eps_lo": 0.08436960231581449,
+  "eps_hi": 1.0,
+  "reached_hi": false,
+  "grid": [
+    0.0,
+    0.0844,
+    0.138,
+    0.227,
+    0.372,
+    0.61,
+    1.0
+  ],
+  "n_detected": 2321,
+  "thr_cov": 0.32857122070698885,
+  "K": 20
+}
