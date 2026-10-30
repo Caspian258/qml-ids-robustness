@@ -1,0 +1,29 @@
+[0a] commit 55c8037, clean tree
+[data] train full 80648, train subsample 2000, val sub 5000, val full 20163, eval 5000; eps grid [0.0844, 0.138, 0.227, 0.372, 0.61, 1.0]
+[0b] OK: full-train RF AUC on val.csv 0.970044 = step 12 (0.970044); fit 6 s
+[1] OK: the breakdown reproduces results/rf_feasible_breakdown.csv for the 2,000-row RF (2285 detected, 11 columns x 6 eps); 78 s
+[run] full-train RF breakdown: 134 s
+
+Validation subsample (5,000): AUC full-train RF 0.9705, 2,000-row RF 0.9615; thr_cov 0.3500 vs 0.3900
+Detected attacks in the evaluation set: full-train 2330, 2,000-row 2285, both 2215
+
+Cumulative lower bound over eps, population own:
+  eps  ASRcum_sbytes_only_full  ASRcum_tcprtt_only_full  ASRcum_B_union_full  frac_union_needs_both_full  ASRcum_sbytes_only_2k  ASRcum_tcprtt_only_2k  ASRcum_B_union_2k  frac_union_needs_both_2k
+0.084                    0.405                    0.129                0.542                       0.146                  0.151                  0.076              0.296                     0.302
+0.138                    0.435                    0.154                0.591                       0.156                  0.269                  0.103              0.472                     0.267
+0.227                    0.466                    0.182                0.602                       0.117                  0.283                  0.137              0.548                     0.295
+0.372                    0.479                    0.208                0.610                       0.102                  0.312                  0.163              0.566                     0.238
+0.610                    0.481                    0.216                0.617                       0.108                  0.331                  0.166              0.571                     0.227
+1.000                    0.483                    0.219                0.618                       0.109                  0.335                  0.166              0.572                     0.223
+
+Minimum evading perturbation, full-train RF (eps = 1.0):
+  sbytes_factor: {'q25': 1.0752980272955648, 'median': 1.296130705014799, 'q75': 2.348992248400901, 'n': 1045}
+  sbytes_added_bytes: {'q25': 35.13731526639447, 'median': 91.96723254741255, 'q75': 193.64281614073832, 'n': 1045}
+  tcprtt_added_ms: {'q25': 9.49911375698724, 'median': 32.854293580485326, 'q75': 85.67840031462353, 'n': 462}
+  evadable with sbytes only: 1045; tcprtt only: 462
+
+Common population (eps = 1.0): full-train 0.606, 2,000-row 0.563 (n = 2215)
+
+[rule] ASRcum_B_union, eps = 1.0, own, full-train RF = 0.6176 -> model class (>= 0.20): the fragility does not come from the training size
+
+Outputs: results/rf_full_train_breakdown.csv, results/rf_full_train_breakdown.json (commit 55c8037); total 221 s

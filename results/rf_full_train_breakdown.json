@@ -1,0 +1,57 @@
+{
+  "commit": "55c8037",
+  "seed": 42,
+  "n_train_full": 80648,
+  "auc_val_full_csv": 0.9700442753756667,
+  "auc_val_sub": {
+    "rf_full": 0.970457430137832,
+    "rf_train2000": 0.9614732645166084
+  },
+  "thr_cov": {
+    "rf_full": 0.35,
+    "rf_train2000": 0.39
+  },
+  "n_detected": {
+    "rf_full": 2330,
+    "rf_train2000": 2285
+  },
+  "rule": {
+    "metric": "ASRcum_B_union",
+    "eps": 1.0,
+    "population": "own",
+    "hi": 0.2,
+    "lo": 0.05,
+    "value": 0.6175965665236052,
+    "verdict": "model class (>= 0.20): the fragility does not come from the training size"
+  },
+  "common_population": {
+    "rf_full": 0.6063205417607224,
+    "rf_train2000": 0.563431151241535,
+    "n": 2215
+  },
+  "min_perturbation_full": {
+    "eps": 1.0,
+    "G1": 401,
+    "sbytes_factor": {
+      "q25": 1.0752980272955648,
+      "median": 1.296130705014799,
+      "q75": 2.348992248400901,
+      "n": 1045
+    },
+    "sbytes_added_bytes": {
+      "q25": 35.13731526639447,
+      "median": 91.96723254741255,
+      "q75": 193.64281614073832,
+      "n": 1045
+    },
+    "tcprtt_added_ms": {
+      "q25": 9.49911375698724,
+      "median": 32.854293580485326,
+      "q75": 85.67840031462353,
+      "n": 462
+    },
+    "n_evadable_sbytes_only": 1045,
+    "n_evadable_tcprtt_only": 462
+  },
+  "elapsed_s": 221.2
+}
