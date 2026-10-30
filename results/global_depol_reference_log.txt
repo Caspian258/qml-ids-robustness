@@ -1,0 +1,38 @@
+[0a] commit 1cf08c8, clean tree
+[0b] OK: 3 perturbations match the fingerprints of results/r_of_p_run.json
+[0c] OK: p = 0 exact reproduces results/r_of_p_seeds.csv (lambda = 0, exact, no QEM) in 4 cells
+[0d] OK: exact AUC, n_det, ASR and AUC_adv do not depend on p (6 values of p)
+
+Median |z| on the evaluation set vs shot s.e. of z (<= 0.0156):
+  1 - p = 1/1   median |z_p| = 0.2333
+  1 - p = 1/2   median |z_p| = 0.1166
+  1 - p = 1/4   median |z_p| = 0.0583
+  1 - p = 1/8   median |z_p| = 0.0292
+  1 - p = 1/16  median |z_p| = 0.0146
+  1 - p = 1/32  median |z_p| = 0.0073
+
+ASR with 4,096 shots (mean / s.d. over 5 seeds), policy R:
+          mean                             std                         
+cell       B@1 free@0.372 free@1 none@0    B@1 free@0.372 free@1 none@0
+p                                                                      
+0.00000  0.006      0.528  0.769  0.003  0.002      0.019  0.000  0.000
+0.50000  0.009      0.512  0.768  0.007  0.001      0.022  0.001  0.002
+0.75000  0.018      0.471  0.769  0.016  0.003      0.002  0.001  0.002
+0.87500  0.029      0.416  0.752  0.027  0.005      0.031  0.005  0.003
+0.93750  0.042      0.299  0.571  0.042  0.006      0.021  0.021  0.005
+0.96875  0.052      0.164  0.290  0.049  0.005      0.009  0.010  0.003
+
+Clean AUC and FPR at the coverage threshold with shots (mean / s.d.):
+            AUC         FPR_cov        
+           mean     std    mean     std
+p                                      
+0.00000  0.7994  0.0004  0.6836  0.0011
+0.50000  0.7983  0.0004  0.6774  0.0028
+0.75000  0.7953  0.0009  0.6672  0.0043
+0.87500  0.7825  0.0017  0.6646  0.0222
+0.93750  0.7430  0.0042  0.7443  0.0199
+0.96875  0.6658  0.0040  0.8485  0.0104
+
+Exact ASR (same for every p by [0d]): none@0 0.000, free@0.372 0.589, free@1 0.768, B@1 0.003
+
+Outputs: results/global_depol_reference.csv, results/global_depol_reference.json (commit 1cf08c8); total 6 s
