@@ -1,0 +1,62 @@
+[0a] commit 9c06ceb, árbol limpio
+[0b] OK: AUC val logística 0.839351, RF 0.961473
+[0c] OK: gradiente analítico frente a diferencias finitas, error relativo 3.3e-10
+[0d] OK: logística, PGD = vértice cerrado en todas las variantes
+[0e] OK: logística, búsqueda exhaustiva en B = vértice
+[0f] OK: VQC reproduce adv_constraints_ideal_val.csv (2321 detectados en val)
+
+Pendiente por ángulo de la logística, w/sigma: sbytes -0.0042, dbytes +1.2757, dmean -1.9620, tcprtt +6.3173
+Umbrales de cobertura: logreg 0.2667, rf 0.3900, vqc 0.3286
+Detectados: {'val': {'logreg': 2317, 'rf': 2318, 'vqc': 2321, 'common': 2184}, 'eval': {'logreg': 2316, 'rf': 2285, 'vqc': 2311, 'common': 2151}}
+
+ASR, conjunto val, población own
+model   logreg                                rf    vqc                         
+variant      A          B        free          B      A          B          free
+method     pgd exhaustive  pgd    pgd exhaustive    pgd exhaustive    pgd    pgd
+eps                                                                             
+0.0844     0.0        0.0  0.0  0.095      0.273  0.002      0.002  0.002  0.059
+0.1380     0.0        0.0  0.0  0.243      0.437  0.002      0.002  0.002  0.095
+0.2270     0.0        0.0  0.0  0.490      0.491  0.002      0.002  0.002  0.164
+0.3720     0.0        0.0  0.0  0.729      0.521  0.002      0.002  0.002  0.577
+0.6100     0.0        0.0  0.0  0.761      0.536  0.002      0.002  0.002  0.752
+1.0000     0.0        0.0  0.0  1.000      0.527  0.001      0.002  0.001  0.763
+
+ASR, conjunto val, población common
+model   logreg                                rf  vqc                       
+variant      A          B        free          B    A          B        free
+method     pgd exhaustive  pgd    pgd exhaustive  pgd exhaustive  pgd    pgd
+eps                                                                         
+0.0844     0.0        0.0  0.0  0.091      0.290  0.0        0.0  0.0  0.053
+0.1380     0.0        0.0  0.0  0.245      0.464  0.0        0.0  0.0  0.090
+0.2270     0.0        0.0  0.0  0.495      0.521  0.0        0.0  0.0  0.162
+0.3720     0.0        0.0  0.0  0.725      0.552  0.0        0.0  0.0  0.577
+0.6100     0.0        0.0  0.0  0.756      0.568  0.0        0.0  0.0  0.747
+1.0000     0.0        0.0  0.0  1.000      0.559  0.0        0.0  0.0  0.758
+
+ASR, conjunto eval, población own
+model   logreg                                rf    vqc                         
+variant      A          B        free          B      A          B          free
+method     pgd exhaustive  pgd    pgd exhaustive    pgd exhaustive    pgd    pgd
+eps                                                                             
+0.0844     0.0        0.0  0.0  0.101      0.277  0.002      0.002  0.002  0.049
+0.1380     0.0        0.0  0.0  0.254      0.444  0.002      0.002  0.002  0.087
+0.2270     0.0        0.0  0.0  0.501      0.508  0.002      0.002  0.002  0.167
+0.3720     0.0        0.0  0.0  0.737      0.522  0.003      0.003  0.003  0.589
+0.6100     0.0        0.0  0.0  0.769      0.535  0.003      0.003  0.003  0.761
+1.0000     0.0        0.0  0.0  1.000      0.528  0.003      0.003  0.003  0.768
+
+ASR, conjunto eval, población common
+model   logreg                                rf  vqc                       
+variant      A          B        free          B    A          B        free
+method     pgd exhaustive  pgd    pgd exhaustive  pgd exhaustive  pgd    pgd
+eps                                                                         
+0.0844     0.0        0.0  0.0  0.098      0.294  0.0        0.0  0.0  0.045
+0.1380     0.0        0.0  0.0  0.258      0.471  0.0        0.0  0.0  0.086
+0.2270     0.0        0.0  0.0  0.511      0.539  0.0        0.0  0.0  0.169
+0.3720     0.0        0.0  0.0  0.733      0.554  0.0        0.0  0.0  0.595
+0.6100     0.0        0.0  0.0  0.765      0.568  0.0        0.0  0.0  0.757
+1.0000     0.0        0.0  0.0  1.000      0.560  0.0        0.0  0.0  0.765
+
+Regla (eval, own, logística, B, PGD): ASR máximo 0.0000 -> columnas y modelo de amenaza
+
+Salidas: results/classical_control.csv, results/classical_control.json (commit 9c06ceb)

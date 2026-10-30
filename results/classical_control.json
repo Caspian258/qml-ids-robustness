@@ -1,0 +1,46 @@
+{
+  "commit": "9c06ceb",
+  "seed": 42,
+  "G": 21,
+  "grid": [
+    0.0844,
+    0.138,
+    0.227,
+    0.372,
+    0.61,
+    1.0
+  ],
+  "logreg_slope_per_angle": {
+    "sbytes": -0.004203929868412514,
+    "dbytes": 1.2756807395417527,
+    "dmean": -1.9619641416112266,
+    "tcprtt": 6.317335397977978
+  },
+  "logreg_intercept": -0.06292946095635121,
+  "thr_cov": {
+    "logreg": 0.266741144696948,
+    "rf": 0.39,
+    "vqc": 0.32857122070698885
+  },
+  "auc_val": {
+    "logreg": 0.8393506342140671,
+    "rf": 0.9614732645166084
+  },
+  "n_detected": {
+    "val": {
+      "logreg": 2317,
+      "rf": 2318,
+      "vqc": 2321,
+      "common": 2184
+    },
+    "eval": {
+      "logreg": 2316,
+      "rf": 2285,
+      "vqc": 2311,
+      "common": 2151
+    }
+  },
+  "fd_error": 3.3396770778648145e-10,
+  "rule_max_ASR": 0.0,
+  "verdict": "columnas y modelo de amenaza"
+}
