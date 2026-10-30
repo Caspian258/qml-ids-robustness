@@ -1,0 +1,75 @@
+{
+  "commit": "f504049",
+  "chain": [
+    112,
+    126,
+    125,
+    124
+  ],
+  "lambdas": [
+    0.0,
+    1.0,
+    8.0,
+    16.0,
+    24.0
+  ],
+  "configs": [
+    [
+      "none",
+      "-"
+    ],
+    [
+      "readout",
+      "-"
+    ],
+    [
+      "both",
+      "richardson"
+    ],
+    [
+      "both",
+      "linear"
+    ]
+  ],
+  "eps_free": [
+    0.372,
+    1.0
+  ],
+  "eps_B": [
+    1.0
+  ],
+  "shots": 4096,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "n_test": 10000,
+  "n_attacks": 3605,
+  "criteria": {
+    "1_exact_free_range": 0.0008667071880417154,
+    "1_ok": true,
+    "2_max_B_excess": 0.0027486767767752724,
+    "2_ok": true,
+    "3_floor_readout": 0.003752810522771488,
+    "3_floor_both_rich": 0.009040326931552909,
+    "3_ok": true,
+    "4_logreg_B": 0.0005863383172090296,
+    "4_rf_B": 0.5618208516886931,
+    "4_ok": true
+  },
+  "precheck": {
+    "lam": 8.0,
+    "rows": 200,
+    "resid_mean": 0.024100909089705046,
+    "resid_std": 0.9388516433026861
+  },
+  "perturbation_sha256": {
+    "free@0.372": "19fb14bae9765576c79688130ed58a161dfb53cf6366bbc2ef85aa050c1cb751",
+    "free@1.0": "769fa03664dfeebe199144472921470908d3ab3f18721c7688fab2becc2e735d",
+    "B@1.0": "803bdcc519ddee6a1df32482388fbeb7fedc0539ebfbb022b97daf88f19b6f99"
+  },
+  "elapsed_s": 2089.7
+}

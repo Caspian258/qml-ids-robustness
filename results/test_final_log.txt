@@ -1,0 +1,71 @@
+[0a] commit f504049, árbol limpio; test 10000 filas, 3605 ataques (prevalencia 0.360)
+[0b] Aer frente a multinomial (lam = 8.0, 200 filas): residuos media +0.024, desviación 0.939
+[0b] OK: Aer frente a multinomial
+[0c] OK: AUC validación 0.812970; [0f] OK: AUC test ideal 0.657252 = Fase 1; [0e] OK: Aer = NumPy en test perturbado (máx. 6.7e-16)
+    lam = 0.0  [0d] OK: umbrales de la política R = r_of_p_seeds.csv (145 s)
+    lam = 1.0  [0d] OK: umbrales de la política R = r_of_p_seeds.csv (468 s)
+    lam = 8.0  [0d] OK: umbrales de la política R = r_of_p_seeds.csv (466 s)
+    lam = 16.0 [0d] OK: umbrales de la política R = r_of_p_seeds.csv (495 s)
+    lam = 24.0 [0d] OK: umbrales de la política R = r_of_p_seeds.csv (480 s)
+[0g] OK: logística y RF reproducen AUC y umbral de validación
+
+Test, none/-: ASR (media de 5 semillas), AUC y FPR de cobertura limpios
+col   B@1.0  free@0.372  free@1.0  none@0.0    AUC  FPR_cov
+lam                                                        
+0.0   0.005       0.535     0.731     0.004  0.656    0.790
+1.0   0.006       0.522     0.732     0.005  0.656    0.791
+8.0   0.014       0.515     0.732     0.012  0.656    0.795
+16.0  0.028       0.416     0.747     0.030  0.650    0.837
+24.0  0.048       0.148     0.538     0.050  0.556    0.934
+
+Test, readout/-: ASR (media de 5 semillas), AUC y FPR de cobertura limpios
+col   B@1.0  free@0.372  free@1.0  none@0.0    AUC  FPR_cov
+lam                                                        
+0.0   0.005       0.535     0.731     0.004  0.656    0.790
+1.0   0.006       0.524     0.731     0.005  0.656    0.789
+8.0   0.015       0.497     0.731     0.013  0.656    0.782
+16.0  0.032       0.423     0.721     0.032  0.655    0.767
+24.0  0.052       0.188     0.302     0.052  0.599    0.872
+
+Test, both/richardson: ASR (media de 5 semillas), AUC y FPR de cobertura limpios
+col   B@1.0  free@0.372  free@1.0  none@0.0    AUC  FPR_cov
+lam                                                        
+0.0   0.011       0.499     0.731     0.009  0.656    0.785
+1.0   0.011       0.489     0.731     0.010  0.656    0.785
+8.0   0.024       0.443     0.731     0.021  0.656    0.774
+16.0  0.039       0.331     0.641     0.040  0.645    0.802
+24.0  0.052       0.139     0.209     0.051  0.577    0.899
+
+Test, both/linear: ASR (media de 5 semillas), AUC y FPR de cobertura limpios
+col   B@1.0  free@0.372  free@1.0  none@0.0    AUC  FPR_cov
+lam                                                        
+0.0   0.006       0.521     0.731     0.004  0.656    0.789
+1.0   0.007       0.505     0.732     0.005  0.656    0.789
+8.0   0.015       0.493     0.731     0.013  0.656    0.781
+16.0  0.031       0.413     0.717     0.031  0.654    0.772
+24.0  0.053       0.182     0.285     0.054  0.597    0.876
+
+ASR exacta con lectura mitigada:
+variant      B   free       
+eps      1.000  0.372  1.000
+lam                         
+0.0      0.001  0.582  0.731
+1.0      0.001  0.585  0.731
+8.0      0.002  0.591  0.732
+16.0     0.001  0.613  0.731
+24.0     0.001  0.620  0.731
+
+Control clásico en test (B, eps = 1):
+        thr_cov  n_detected  TPR_clean  eps  ASR_B_pgd  ASR_B_exhaustive
+model                                                                   
+vqc       0.329        3413      0.947  1.0      0.001             0.002
+logreg    0.267        3411      0.946  1.0      0.001             0.001
+rf        0.390        3405      0.945  1.0        NaN             0.562
+
+Criterios de réplica:
+  (1) SÍ  exact_free_range = 0.0009
+  (2) SÍ  max_B_excess = 0.0027
+  (3) SÍ  floor_readout = 0.0038, floor_both_rich = 0.0090
+  (4) SÍ  logreg_B = 0.0006, rf_B = 0.5618
+
+Salidas: results/test_final_seeds.csv, results/test_final_classical.csv, results/test_final_run.json; 2089.7 s
