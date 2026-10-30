@@ -1,0 +1,30 @@
+[0a] commit 0221196, árbol limpio
+[0b] OK: AUC val RF 0.961473, thr_cov 0.3900
+[1] OK: con G = 21, B reproduce classical_control.csv en los 6 eps (2285 detectados)
+
+RF top4, conjunto de evaluación, 2285 ataques detectados (thr_cov 0.3900)
+ASR por eps (columnas por búsqueda):
+  eps  ASR_sbytes_only  ASR_tcprtt_only  ASR_B_G21  ASR_B_G41  ASR_B_union
+0.084            0.151            0.076      0.277      0.295        0.296
+0.138            0.269            0.103      0.444      0.467        0.470
+0.227            0.283            0.137      0.508      0.541        0.545
+0.372            0.312            0.162      0.522      0.558        0.562
+0.610            0.331            0.165      0.535      0.557        0.564
+1.000            0.333            0.164      0.528      0.540        0.559
+
+Cota inferior acumulada sobre eps (OR por fila, cajas anidadas):
+  eps  ASRcum_sbytes_only  ASRcum_tcprtt_only  ASRcum_B_union  frac_union_needs_both
+0.084               0.151               0.076           0.296                  0.302
+0.138               0.269               0.103           0.472                  0.267
+0.227               0.283               0.137           0.548                  0.295
+0.372               0.312               0.163           0.566                  0.238
+0.610               0.331               0.166           0.571                  0.227
+1.000               0.335               0.166           0.572                  0.223
+
+Perturbación mínima que evade (eps = 1.0, rejilla de 401 puntos):
+  sbytes_factor: {'q25': 1.0756121657153817, 'median': 1.5609056848024978, 'q75': 1.7380843682301075, 'n': 761}
+  sbytes_added_bytes: {'q25': 25.837525794659086, 'median': 66.35971417138721, 'q75': 465.11723616923746, 'n': 761}
+  tcprtt_added_ms: {'q25': 16.999660207530205, 'median': 47.50263347932892, 'q75': 87.38679464957985, 'n': 374}
+  evadibles solo con sbytes: 761; solo con tcprtt: 374
+
+Salidas: results/rf_feasible_breakdown.csv, results/rf_feasible_breakdown.json (commit 0221196)
