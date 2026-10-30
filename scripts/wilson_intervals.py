@@ -92,11 +92,13 @@ def summarize(df, keys, rate_col, n, metric, source, set_name, seeds_expected):
         rate = g[rate_col].mean()
         nn = g["_n"].mean()
         lo, hi = wilson(rate * nn, nn)
-        row = dict(zip(keys + ["N_kind"], key))
-        row.update(set=set_name, source=source, metric=metric, n_rows=len(g), rate=rate,
-                   sd_seeds=g[rate_col].std(ddof=1) if len(g) > 1 else np.nan,
-                   n=nn, k=rate * nn, wilson_lo=float(lo), wilson_hi=float(hi),
-                   half_width=float(hi - lo) / 2)
+        meta = dict(set=set_name, source=source, metric=metric, n_rows=len(g), rate=rate,
+                    sd_seeds=g[rate_col].std(ddof=1) if len(g) > 1 else np.nan,
+                    n=nn, k=rate * nn, wilson_lo=float(lo), wilson_hi=float(hi),
+                    half_width=float(hi - lo) / 2)
+        # Cell keys are applied last so a table's own 'set' column (eval/val in classical_control.csv)
+        # is kept instead of being overwritten by the set_name label.
+        row = {**meta, **dict(zip(keys + ["N_kind"], key))}
         rows.append(row)
     return pd.DataFrame(rows)
 
