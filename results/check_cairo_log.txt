@@ -1,0 +1,16 @@
+[1] Cairo: chain (10, 12, 15, 18) (matches the expected one)
+[2] lam = 1: gates identical to from_backend
+    q10: P(1|0) 0.0054  P(0|1) 0.0074
+    q12: P(1|0) 0.0076  P(0|1) 0.0120
+    q15: P(1|0) 0.0048  P(0|1) 0.0118
+    q18: P(1|0) 0.0058  P(0|1) 0.0092
+    lam = 2: cx 10->12 error 8.651e-03 -> 1.730e-02
+    lam = 2: ecr 15->12 error 2.073e-02 -> 4.145e-02
+    lam = 2: cx 18->15 error 7.533e-03 -> 1.507e-02
+    lam = 2: T1, T2 /2 on the chain
+[3] ideal +0.258248   lam=0 +0.258248   lam=1e-6 +0.258248
+[4] CX·CX = I and ECR·ECR = I
+[5] gates per factor: c = 1: cx 2, ecr 1, sx 17, x 0; c = 3: cx 6, ecr 3, sx 51, x 0; c = 5: cx 10, ecr 5, sx 85, x 0
+    without noise, folded = original on 200 rows (tolerance 1e-10)
+[6] lambda ceiling 0.5 / 0.0120 (qubit 12) = 41.67; lam = 24 below it and its model builds
+All checks passed.
