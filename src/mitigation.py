@@ -84,7 +84,7 @@ def _inverse_isa(circ):
     inv = circ.copy_empty_like()
     for inst in reversed(circ.data):
         op, q = inst.operation, inst.qubits
-        if op.name in ("ecr", "x", "id"):
+        if op.name in ("ecr", "cx", "x", "id"):
             inv.append(op, q)
         elif op.name == "rz":
             inv.rz(-op.params[0], q[0])
