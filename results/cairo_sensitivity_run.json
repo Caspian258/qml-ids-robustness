@@ -1,0 +1,174 @@
+{
+  "commit": "f2c18f2",
+  "backend": "fake_cairo",
+  "calibration_date": "2024-03-25 12:22:31-03:00",
+  "chain": [
+    10,
+    12,
+    15,
+    18
+  ],
+  "two_qubit_gates": [
+    [
+      "cx",
+      [
+        10,
+        12
+      ]
+    ],
+    [
+      "ecr",
+      [
+        15,
+        12
+      ]
+    ],
+    [
+      "cx",
+      [
+        18,
+        15
+      ]
+    ]
+  ],
+  "val_csv_sha256": "2d90c5faf924ffec949149e4801b57963fade68207ea2caea39425adb52ec7c6",
+  "lambdas": [
+    0.0,
+    1.0,
+    8.0,
+    16.0,
+    24.0
+  ],
+  "configs": [
+    [
+      "none",
+      "-"
+    ],
+    [
+      "readout",
+      "-"
+    ],
+    [
+      "both",
+      "richardson"
+    ],
+    [
+      "both",
+      "linear"
+    ]
+  ],
+  "factors": [
+    1,
+    3,
+    5
+  ],
+  "eps_free": [
+    0.372,
+    1.0
+  ],
+  "eps_B": [
+    1.0
+  ],
+  "shots": 4096,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "n_eval": 5000,
+  "n_attacks": 2438,
+  "perturbation_sha256": {
+    "free@0.372": "677f5ff3f74300827f9d29a5f4966b3712d8d7190fbed3fed15f87d8ef4ace69",
+    "free@1.0": "fc6ee8bcd12962b207b28abff4fb49c09a2ceca98c932742cbc2b07b7a259bf1",
+    "B@1.0": "32253c16789fed5ab2bf0ed2e9d3ccf0e04e67ac092aa9e65c7be374bde5f345"
+  },
+  "precheck": {
+    "lam": 8.0,
+    "rows": 200,
+    "resid_mean": 0.043284722898404286,
+    "resid_std": 0.9512222880894216
+  },
+  "checks": {
+    "ideal": {
+      "auc_val_lam0": 0.8129696088282137,
+      "exact_curve_maxdiff": 1.609823385706477e-15,
+      "perturbed_maxdiff": 6.661338147750939e-16
+    },
+    "brisbane_lam0": {
+      "exact_maxdiff": 1.6653345369377348e-16,
+      "n_differences": 0,
+      "differences": []
+    }
+  },
+  "criteria": {
+    "1_exact_free_range": 0.0017008689498839713,
+    "1_ok": true,
+    "2_max_B_excess": 0.007476342640686534,
+    "2_ok": true,
+    "3_floor_readout": 0.0029423437378384805,
+    "3_floor_both_rich": 0.007630209167721218,
+    "3_ok": true,
+    "4_cells": [
+      {
+        "lam": 16.0,
+        "eps": 0.372,
+        "ASR_none": 0.612861458782909,
+        "ASR_readout": 0.4727036395147314,
+        "ASR_lam0": 0.5889225443530939,
+        "none_minus_readout": 0.1401578192681776,
+        "readout_minus_lam0": -0.1162189048383625,
+        "a_ok": true,
+        "b_ok": false,
+        "ok": false
+      },
+      {
+        "lam": 24.0,
+        "eps": 0.372,
+        "ASR_none": 0.6419327006039689,
+        "ASR_readout": 0.46837088388214904,
+        "ASR_lam0": 0.5889225443530939,
+        "none_minus_readout": 0.17356181672181986,
+        "readout_minus_lam0": -0.12055166047094484,
+        "a_ok": true,
+        "b_ok": false,
+        "ok": false
+      },
+      {
+        "lam": 16.0,
+        "eps": 1.0,
+        "ASR_none": 0.7678031937850669,
+        "ASR_readout": 0.7677642980935875,
+        "ASR_lam0": 0.7684984855041108,
+        "none_minus_readout": 3.889569147941252e-05,
+        "readout_minus_lam0": -0.0007341874105233348,
+        "a_ok": false,
+        "b_ok": true,
+        "ok": false
+      },
+      {
+        "lam": 24.0,
+        "eps": 1.0,
+        "ASR_none": 0.7679033649698016,
+        "ASR_readout": 0.766897746967071,
+        "ASR_lam0": 0.7684984855041108,
+        "none_minus_readout": 0.0010056180027305794,
+        "readout_minus_lam0": -0.001600738537039792,
+        "a_ok": false,
+        "b_ok": true,
+        "ok": false
+      }
+    ],
+    "4_n_cells_met": 0,
+    "4_ok": false
+  },
+  "elapsed_s": 404.3,
+  "versions": {
+    "qiskit": "2.4.2",
+    "qiskit-aer": "0.17.2",
+    "qiskit-ibm-runtime": "0.51.0",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1"
+  }
+}

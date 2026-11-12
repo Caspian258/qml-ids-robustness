@@ -1,0 +1,80 @@
+[0a] commit f2c18f2, tree clean; chain (10, 12, 15, 18), 2-qubit gates [('cx', [10, 12]), ('ecr', [15, 12]), ('cx', [18, 15])]; evaluation 5000 rows, 2438 attacks; perturbations = R(p) (SHA-256)
+[0b] Aer frente a multinomial (lam = 8.0, 200 filas): residuos media +0.043, desviación 0.951
+[0b] OK: Aer vs multinomial (2 s)
+[0c] OK: validation AUC 0.812970; [0d] OK: exact clean curve = ideal (max 1.6e-15); [0e] OK: Aer = NumPy on the perturbed flows (max 6.7e-16)
+[0d] exact: thresholds and clean metrics = Brisbane lambda = 0 (max 1.7e-16); shots/ASR: identical
+    lam = 0.0  done (43 s)
+    lam = 1.0  done (89 s)
+    lam = 8.0  done (87 s)
+    lam = 16.0 done (91 s)
+    lam = 24.0 done (90 s)
+
+Cairo, none/-: ASR (mean of 5 seeds), floor = none@0.0, excess over the floor, clean AUC and coverage FPR
+col   B@1.0  free@0.372  free@1.0  none@0.0  exc_B@1.0  exc_free@0.372  exc_free@1.0    AUC  FPR_cov
+lam                                                                                                 
+0.0   0.005       0.543     0.768     0.003      0.002           0.540         0.765  0.799    0.682
+1.0   0.006       0.522     0.769     0.004      0.002           0.518         0.765  0.799    0.681
+8.0   0.012       0.499     0.768     0.010      0.002           0.489         0.758  0.803    0.655
+16.0  0.027       0.411     0.673     0.029     -0.002           0.382         0.644  0.792    0.620
+24.0  0.050       0.152     0.171     0.046      0.004           0.105         0.125  0.661    0.853
+
+Cairo, readout/-: ASR (mean of 5 seeds), floor = none@0.0, excess over the floor, clean AUC and coverage FPR
+col   B@1.0  free@0.372  free@1.0  none@0.0  exc_B@1.0  exc_free@0.372  exc_free@1.0    AUC  FPR_cov
+lam                                                                                                 
+0.0   0.005       0.543     0.768     0.003      0.002           0.540         0.765  0.799    0.682
+1.0   0.006       0.506     0.769     0.004      0.003           0.503         0.765  0.798    0.683
+8.0   0.013       0.475     0.768     0.010      0.003           0.465         0.758  0.797    0.679
+16.0  0.028       0.376     0.731     0.028      0.000           0.348         0.703  0.776    0.689
+24.0  0.052       0.143     0.231     0.044      0.007           0.099         0.186  0.640    0.878
+
+Cairo, both/richardson: ASR (mean of 5 seeds), floor = none@0.0, excess over the floor, clean AUC and coverage FPR
+col   B@1.0  free@0.372  free@1.0  none@0.0  exc_B@1.0  exc_free@0.372  exc_free@1.0    AUC  FPR_cov
+lam                                                                                                 
+0.0   0.010       0.505     0.768     0.008      0.003           0.498         0.760  0.798    0.675
+1.0   0.010       0.489     0.768     0.009      0.001           0.480         0.759  0.797    0.678
+8.0   0.018       0.456     0.769     0.018      0.000           0.438         0.751  0.795    0.668
+16.0  0.033       0.337     0.668     0.033     -0.000           0.303         0.635  0.760    0.713
+24.0  0.053       0.122     0.187     0.046      0.007           0.076         0.141  0.616    0.895
+
+Cairo, both/linear: ASR (mean of 5 seeds), floor = none@0.0, excess over the floor, clean AUC and coverage FPR
+col   B@1.0  free@0.372  free@1.0  none@0.0  exc_B@1.0  exc_free@0.372  exc_free@1.0    AUC  FPR_cov
+lam                                                                                                 
+0.0   0.006       0.533     0.769     0.004      0.002           0.529         0.765  0.799    0.681
+1.0   0.006       0.511     0.769     0.004      0.002           0.507         0.765  0.798    0.681
+8.0   0.013       0.482     0.768     0.010      0.002           0.472         0.758  0.797    0.676
+16.0  0.030       0.362     0.717     0.030      0.001           0.332         0.688  0.773    0.701
+24.0  0.051       0.130     0.208     0.047      0.004           0.084         0.162  0.629    0.883
+
+Exact ASR, none:
+variant      B   free       
+eps      1.000  0.372  1.000
+lam                         
+0.0      0.003  0.589  0.768
+1.0      0.002  0.591  0.768
+8.0      0.003  0.601  0.768
+16.0     0.002  0.613  0.768
+24.0     0.001  0.642  0.768
+
+Exact ASR, readout:
+variant      B   free       
+eps      1.000  0.372  1.000
+lam                         
+0.0      0.003  0.589  0.768
+1.0      0.003  0.589  0.768
+8.0      0.003  0.570  0.769
+16.0     0.003  0.473  0.768
+24.0     0.003  0.468  0.767
+
+Replication criteria:
+  (1) SÍ  exact_free_range = 0.0017
+  (2) SÍ  max_B_excess = 0.0075
+  (3) SÍ  floor_readout = 0.0029, floor_both_rich = 0.0076
+  (4) NO  n_cells_met = 0.0000
+  (4) cells (exact ASR, free attack):
+ lam   eps  ASR_none  ASR_readout  ASR_lam0  none_minus_readout  readout_minus_lam0  a_ok  b_ok    ok
+16.0 0.372    0.6129       0.4727    0.5889              0.1402             -0.1162  True False False
+24.0 0.372    0.6419       0.4684    0.5889              0.1736             -0.1206  True False False
+16.0 1.000    0.7678       0.7678    0.7685              0.0000             -0.0007 False  True False
+24.0 1.000    0.7679       0.7669    0.7685              0.0010             -0.0016 False  True False
+
+Outputs: results/cairo_sensitivity_seeds.csv, results/cairo_sensitivity_run.json; 404.3 s
