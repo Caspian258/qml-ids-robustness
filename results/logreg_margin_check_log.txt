@@ -1,0 +1,25 @@
+[0a] commit 2537bc0, tree clean
+[0a] val.csv SHA-256 2d90c5faf924ffec949149e4801b57963fade68207ea2caea39425adb52ec7c6
+[0a] models/vqc_input.json SHA-256 7ac4a982c5c66137462c7bf9f272765f922117062a5d792c4cb4407512489e31
+[0a] models/vqc/vqc_L1_seed42.json SHA-256 e341f86b68d26eacd2c20c31863b84816260f95226025f94891cd30daa05548c
+[0a] models/vqc_eval_split.json SHA-256 8ae55cd521662346b37085d105cee813932c244634e7abe187b009d8f12696fb
+[0a] results/eps_grid.json SHA-256 c4481f5639c62d00ade21b77a10c6613cd2a8395c2557b246a94e29ec888d57c
+[0a] results/classical_control.csv SHA-256 81583d18f03a63d13605b79e11ae0a402440916ce35b7ebfa7a2b9531b00b942
+[0a] results/classical_control_matched_fpr.csv SHA-256 9a045677b47311d722781aaf7344693764768e14969fa202810704387d79ae5f
+[0a] results/classical_control_matched_fpr_run.json SHA-256 8136a6961eac319e206641fec6192cea5b75ab2cbd47969e75f310d0f9f45657
+[0a] eval scores logreg fingerprint 8be2cde18d83807ab129f77343af5e8d2c9929d690f9e9646d2c40a00bd920ed
+[0a] eval scores vqc fingerprint 217ad5664782ba447557b68ed822d8b09c42630150d0707587afcc54f4851a93
+[0b] OK: models, coverage thresholds and f = 0.15 thresholds reproduce
+[0c] OK: logistic, exhaustive minimum = vertex and evaded = margin < max decrease
+[0d] OK: evaded counts reproduce classical_control_matched_fpr.csv and classical_control.csv
+
+Counts (evaluation set, detected attacks, attack B). Logistic margins in logit units, VQC margins in score units; VQC max decrease from the 21 x 21 search.
+ model threshold    eps  n_detected  n_margin_lt_decrease  n_evaded  n_distinct_dbytes_dmean_tcprtt  largest_group
+logreg     f0.15 0.0844        1236                    21        21                               1             21
+logreg     f0.15 1.0000        1236                   426       426                               3            424
+logreg  coverage 0.0844        2316                     0         0                               0              0
+logreg  coverage 1.0000        2316                     0         0                               0              0
+   vqc     f0.15 0.0844        1206                     6         6                               6              1
+   vqc     f0.15 1.0000        1206                    16        16                               9              8
+   vqc  coverage 0.0844        2311                     4         4                               4              1
+   vqc  coverage 1.0000        2311                     7         7                               7              1
