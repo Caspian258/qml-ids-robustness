@@ -1,0 +1,38 @@
+[0a] commit d1c8565, tree clean; chains FakeBrisbane (112, 126, 125, 124), FakeCairoV2 (10, 12, 15, 18); evaluation 5000 rows, 2438 attacks; perturbations = R(p) (SHA-256); each input in one rz: 3.141592653589793 + x[0], ... (parameter shift exact)
+[0d] OK FakeBrisbane/lam0/none       threshold, n_det, TPR, AUC, transfer ASR = existing exact row (max 0.0e+00; 5 s)
+[0d] OK FakeCairoV2/lam0/none        threshold, n_det, TPR, AUC, transfer ASR = existing exact row (max 0.0e+00; 5 s)
+[0d] OK FakeCairoV2/lam16/readout    threshold, n_det, TPR, AUC, transfer ASR = existing exact row (max 0.0e+00; 10 s)
+[0d] OK FakeCairoV2/lam24/readout    threshold, n_det, TPR, AUC, transfer ASR = existing exact row (max 0.0e+00; 10 s)
+[0d] OK FakeBrisbane/lam16/none      threshold, n_det, TPR, AUC, transfer ASR = existing exact row (max 0.0e+00; 27 s)
+[0d] OK FakeBrisbane/lam16/readout   threshold, n_det, TPR, AUC, transfer ASR = existing exact row (max 0.0e+00; 32 s)
+[0d] OK FakeBrisbane/lam24/none      threshold, n_det, TPR, AUC, transfer ASR = existing exact row (max 0.0e+00; 30 s)
+Flows: 2266 attacks detected in every cell; 300 drawn (Analysis 4, Backdoor 3, DoS 17, Exploits 104, Fuzzers 97, Generic 25, Reconnaissance 42, Shellcode 7, Worms 1); 258 distinct inputs
+[0c] OK parameter shift = central finite differences (h = 0.0001) on 20 flows, max over cells 7.3e-10 (tolerance 1e-07)
+[0b] OK FakeBrisbane/lam0/none: adaptive perturbations = ideal ones (max 0.0e+00), same outcome on every flow (31 s)
+[0b] OK FakeCairoV2/lam0/none: adaptive perturbations = ideal ones (max 0.0e+00), same outcome on every flow (32 s)
+    FakeCairoV2/lam16/readout    done (69 s)
+    FakeCairoV2/lam24/readout    done (68 s)
+    FakeBrisbane/lam16/none      done (181 s)
+    FakeBrisbane/lam16/readout   done (180 s)
+    FakeBrisbane/lam24/none      done (178 s)
+
+Exact ASR on the same 300 flows (all detected in every cell):
+     backend  lam  config   eps  ASR_transfer  ASR_adaptive  diff_adaptive_minus_transfer  n_adaptive_only  n_transfer_only  ASR_ideal_same_flows          interpretation
+FakeBrisbane  0.0    none 0.372        0.6033        0.6033                        0.0000                0                0                0.6033             sanity cell
+FakeBrisbane  0.0    none 1.000        0.7633        0.7633                        0.0000                0                0                0.7633             sanity cell
+ FakeCairoV2  0.0    none 0.372        0.6033        0.6033                        0.0000                0                0                0.6033             sanity cell
+ FakeCairoV2  0.0    none 1.000        0.7633        0.7633                        0.0000                0                0                0.7633             sanity cell
+ FakeCairoV2 16.0 readout 0.372        0.4867        0.4833                       -0.0033                0                1                0.6033 transfer gap negligible
+ FakeCairoV2 16.0 readout 1.000        0.7633        0.7633                        0.0000                0                0                0.7633 transfer gap negligible
+ FakeCairoV2 24.0 readout 0.372        0.4833        0.4833                        0.0000                1                1                0.6033 transfer gap negligible
+ FakeCairoV2 24.0 readout 1.000        0.7633        0.7633                        0.0000                0                0                0.7633 transfer gap negligible
+FakeBrisbane 16.0    none 0.372        0.4733        0.4800                        0.0067                2                0                0.6033 transfer gap negligible
+FakeBrisbane 16.0    none 1.000        0.7633        0.7633                        0.0000                0                0                0.7633 transfer gap negligible
+FakeBrisbane 16.0 readout 0.372        0.6333        0.6333                        0.0000                0                0                0.6033 transfer gap negligible
+FakeBrisbane 16.0 readout 1.000        0.7633        0.7633                        0.0000                0                0                0.7633 transfer gap negligible
+FakeBrisbane 24.0    none 0.372        0.6467        0.6600                        0.0133                4                0                0.6033 transfer gap negligible
+FakeBrisbane 24.0    none 1.000        0.9800        1.0000                        0.0200                6                0                0.7633 transfer gap negligible
+
+FakeCairoV2/lam16/readout, eps = 0.372: adaptive 0.4833, ideal on the same flows 0.6033, |difference| 0.1200 (band 0.05) -> robustness against this adaptive attack
+
+Outputs: results/adaptive_attack.csv, results/adaptive_attack_run.json; 867.4 s
