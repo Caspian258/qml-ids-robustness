@@ -1,0 +1,154 @@
+{
+  "commit": "433a0f3",
+  "seed": 42,
+  "G": 21,
+  "fpr_targets": [
+    0.15,
+    0.3,
+    0.67
+  ],
+  "eps": [
+    0.0844,
+    1.0
+  ],
+  "eps_rule": 1.0,
+  "versions": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6"
+  },
+  "fingerprints": {
+    "val_csv_sha256": "2d90c5faf924ffec949149e4801b57963fade68207ea2caea39425adb52ec7c6",
+    "files_sha256": {
+      "models/vqc_input.json": "7ac4a982c5c66137462c7bf9f272765f922117062a5d792c4cb4407512489e31",
+      "models/vqc/vqc_L1_seed42.json": "e341f86b68d26eacd2c20c31863b84816260f95226025f94891cd30daa05548c",
+      "models/vqc_eval_split.json": "8ae55cd521662346b37085d105cee813932c244634e7abe187b009d8f12696fb",
+      "results/eps_grid.json": "c4481f5639c62d00ade21b77a10c6613cd2a8395c2557b246a94e29ec888d57c",
+      "results/vqc_baselines_same_rows_val_seeds.csv": "2841549d0366c0ada1946dee8bb726e2b37d6ec3580ac4b236dbc898d511cc62",
+      "results/classical_control.csv": "81583d18f03a63d13605b79e11ae0a402440916ce35b7ebfa7a2b9531b00b942",
+      "results/classical_control.json": "3d7dbf244da3d5faf53ffb8b075e75834444ce2086b356a68afc38e14e9104f1"
+    },
+    "scores_val": {
+      "vqc": "bb73391db7cf270faee94e300e94043f6a396d7527f17cc8a59bb7b53d3490e6",
+      "logreg": "04dd7f2bf1e26a736562e936e688926f4c5608ffe4e5194ff5fe3bcc378e3075",
+      "rf": "ac00a20e8daf0be14e46361a200f3912df1b63a395ff7bf89e1fcb05ce11be31"
+    },
+    "scores_eval": {
+      "vqc": "217ad5664782ba447557b68ed822d8b09c42630150d0707587afcc54f4851a93",
+      "logreg": "8be2cde18d83807ab129f77343af5e8d2c9929d690f9e9646d2c40a00bd920ed",
+      "rf": "aa4feb5526a10b26960e1895333c8946b26d2946c4d297e81ff0c35908cbb9ac"
+    }
+  },
+  "thr_cov": {
+    "logreg": 0.266741144696948,
+    "rf": 0.39,
+    "vqc": 0.32857122070698885
+  },
+  "thresholds": {
+    "0.15": {
+      "vqc": 0.559048226981411,
+      "logreg": 0.7106009105288978,
+      "rf": 0.405
+    },
+    "0.3": {
+      "vqc": 0.3968047027563461,
+      "logreg": 0.2919134281004616,
+      "rf": 0.005
+    },
+    "0.67": {
+      "vqc": 0.3384854501081461,
+      "logreg": 0.16175924297438787,
+      "rf": 0.005
+    }
+  },
+  "val_rates": {
+    "0.15": {
+      "vqc": {
+        "TPR": 0.505332239540607,
+        "FPR": 0.14988290398126464
+      },
+      "logreg": {
+        "TPR": 0.5159967186218212,
+        "FPR": 0.14988290398126464
+      },
+      "rf": {
+        "TPR": 0.9466776045939295,
+        "FPR": 0.148711943793911
+      }
+    },
+    "0.3": {
+      "vqc": {
+        "TPR": 0.8781788351107465,
+        "FPR": 0.28766588602654175
+      },
+      "logreg": {
+        "TPR": 0.9401148482362592,
+        "FPR": 0.2997658079625293
+      },
+      "rf": {
+        "TPR": 0.9991796554552912,
+        "FPR": 0.2185792349726776
+      }
+    },
+    "0.67": {
+      "vqc": {
+        "TPR": 0.9397046759639048,
+        "FPR": 0.6697892271662763
+      },
+      "logreg": {
+        "TPR": 0.9868744872846595,
+        "FPR": 0.6057767369242779
+      },
+      "rf": {
+        "TPR": 0.9991796554552912,
+        "FPR": 0.2185792349726776
+      }
+    }
+  },
+  "n_common": {
+    "0.15": 954,
+    "0.3": 2147,
+    "0.67": 2286
+  },
+  "checks": {
+    "0a": "clean",
+    "0b": {
+      "vqc": {
+        "n": 2311,
+        "ASR": 0.003028991778450887
+      },
+      "logreg": {
+        "n": 2316,
+        "ASR": 0.0
+      },
+      "rf": {
+        "n": 2285,
+        "ASR": 0.5277899343544857
+      }
+    },
+    "0c": "ok"
+  },
+  "rule": {
+    "holds": "VQC and logreg ASR <= 0.01 and RF ASR >= 0.2 at every f",
+    "depends": "VQC ASR >= 0.05 at any f",
+    "table": {
+      "0.15": {
+        "vqc": 0.013266998341625208,
+        "logreg": 0.3446601941747573,
+        "rf": 0.5307287093942055
+      },
+      "0.3": {
+        "vqc": 0.0027881040892193307,
+        "logreg": 0.0,
+        "rf": 0.0053388090349075976
+      },
+      "0.67": {
+        "vqc": 0.005671902268760907,
+        "logreg": 0.00041562759767248546,
+        "rf": 0.0053388090349075976
+      }
+    }
+  },
+  "verdict": "partly",
+  "runtime_s": 27.2
+}
