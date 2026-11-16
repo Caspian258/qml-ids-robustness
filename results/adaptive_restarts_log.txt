@@ -1,0 +1,16 @@
+[0a] commit c48f18c, tree clean; previous run at commit d1c8565; 300 flows, all detected in the 3 cells; eps = 0.372; stored thresholds = exact rows; 4 random starts + original, 50 steps
+[0b] OK FakeCairoV2/lam0/none        1 start, 20 steps = run_adaptive_attack (fingerprint and outcome of every flow; 14 s)
+[0b] OK FakeCairoV2/lam16/readout    1 start, 20 steps = run_adaptive_attack (fingerprint and outcome of every flow; 32 s)
+[0b] OK FakeBrisbane/lam16/none      1 start, 20 steps = run_adaptive_attack (fingerprint and outcome of every flow; 83 s)
+    FakeCairoV2/lam0/none        done (187 s)
+    FakeCairoV2/lam16/readout    done (377 s)
+    FakeBrisbane/lam16/none      done (927 s)
+[0c] OK strong ASR >= weak ASR in every cell
+
+Exact ASR at eps = 0.372 on the same 300 flows (5 starts, 50 steps):
+     backend  lam  config  ASR_strong  ASR_weak   gain  gap_reference_minus_cell  ASR_start0_only                      interpretation
+ FakeCairoV2  0.0    none      0.6033    0.6033 0.0000                    0.0000           0.6033                           reference
+ FakeCairoV2 16.0 readout      0.4867    0.4833 0.0033                    0.1167           0.4833 effect survives the stronger attack
+FakeBrisbane 16.0    none      0.5700    0.4800 0.0900                    0.0333           0.5700                      not classified
+
+Outputs: results/adaptive_restarts.csv, results/adaptive_restarts_run.json; 1628.2 s
