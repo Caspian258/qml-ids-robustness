@@ -1,0 +1,47 @@
+[0a] commit a0998d4, tree clean
+[check] OK: n of every detected population equals the stored count
+
+== Groups of identical 4-angle vectors
+ set      population    n  n_groups  max_group  sum_m2  n_eff  design_factor
+eval    detected_vqc 2311      1925        166   38483 138.78          16.65
+eval          normal 2562      1814        237   76162  86.18          29.73
+eval     all_attacks 2438      2052        166   38610 153.95          15.84
+eval detected_logreg 2316      1930        166   38488 139.36          16.62
+eval     detected_rf 2285      1907        166   38435 135.85          16.82
+test    detected_vqc 3413      2679        511  271881  42.84          79.66
+test          normal 6395      4712        385  233465 175.17          36.51
+test     all_attacks 3605      2871        511  272073  47.77          75.47
+
+== Mixed-label error floor (all rows of the set)
+ set     n  mixed_groups  rows_in_mixed  error_floor
+eval  5000            12            189           62
+test 10000            30            625          107
+
+== Table II cells: Wilson 95% with n rows and with n_eff (rates read from wilson_intervals.csv)
+                          cell   rate    n    n_eff  design_factor  wilson_lo  wilson_hi  wilson_lo_eff  wilson_hi_eff
+                   B eps=1 vqc 0.0030 2311 138.7813        16.6521     0.0015     0.0062         0.0003         0.0326
+                B eps=1 logreg 0.0000 2316 139.3644        16.6183     0.0000     0.0017         0.0000         0.0268
+                    B eps=1 rf 0.5278 2285 135.8456        16.8206     0.5073     0.5482         0.4442         0.6098
+B eps=1 rf union (lower bound) 0.5716 2285 135.8456        16.8206     0.5512     0.5917         0.4875         0.6517
+   free eps=0.372 vqc lambda=0 0.5889 2311 138.7813        16.6521     0.5687     0.6088         0.5057         0.6673
+       free eps=1 vqc lambda=0 0.7685 2311 138.7813        16.6521     0.7509     0.7852         0.6917         0.8309
+
+== Distinct-vector sensitivity: rebuilding per-row outcomes of the Table II cells
+  rebuilt: B eps=1 vqc
+  rebuilt: B eps=1 logreg
+  rebuilt: B eps=1 rf
+  rebuilt: B eps=1 rf union
+  rebuilt: free eps=0.372 vqc
+  rebuilt: free eps=1 vqc
+[check] OK: every rebuilt cell has exactly the stored number of evaded rows
+
+== Table II cells over distinct 4-vectors (each group counts once; Wilson with n = groups)
+                          cell   rate  n_groups  k_groups  rate_groups  wilson_lo_groups  wilson_hi_groups  mixed_outcome_groups generic_group  generic_rows
+                   B eps=1 vqc 0.0030      1925         7       0.0036            0.0018            0.0075                     0    not evaded           166
+                B eps=1 logreg 0.0000      1930         0       0.0000            0.0000            0.0020                     0    not evaded           166
+                    B eps=1 rf 0.5278      1907       841       0.4410            0.4189            0.4634                     0        evaded           166
+B eps=1 rf union (lower bound) 0.5716      1907       934       0.4898            0.4674            0.5122                     0        evaded           166
+   free eps=0.372 vqc lambda=0 0.5889      1925      1361       0.7070            0.6863            0.7269                     0    not evaded           166
+       free eps=1 vqc lambda=0 0.7685      1925      1776       0.9226            0.9098            0.9337                     0    not evaded           166
+
+Saved results/effective_sample_size.csv
