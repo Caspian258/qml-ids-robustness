@@ -9,10 +9,13 @@ results/. Every figure is written to results/figures/ as a PDF (paper) and a PNG
 PNG is added here by saving a copy next to each PDF, so the plotting scripts stay untouched.
 At the end it prints a table: figure -> script -> input CSV -> SHA-256 of the CSV.
 
+Before drawing, it stops if any .py file in scripts/ or src/ is untracked or modified, like the
+experiment scripts do, so the commit written into each figure is the code that drew it.
+
 --list-experiments prints, without running anything, the scripts that produce the versioned
 result files, in the order they were run (date of the recorded commit), with the commit stored
-by the run, the commit that added the output to git, and the run time read from the run JSON or
-from the log in results/.
+by the run, the commit that added the output to git, and the run time read from the run JSON,
+from the log in results/, or from the times recorded by the author (RECORDED_SECONDS).
 Run from the repository root.
 """
 
@@ -34,6 +37,7 @@ import pandas as pd
 RES = Path("results")
 FIG_DIR = RES / "figures"
 PNG_DPI = 200                                            # same resolution as plot_a_of_p.py
+CODE_DIRS = ("scripts", "src")                           # code that must be committed before drawing
 
 # figure name -> (plotting script, input CSV files)
 FIGURES = {
@@ -84,6 +88,9 @@ EXPERIMENTS = [
     ("scripts/logreg_margin_check.py", ["results/logreg_margin_check_log.txt"]),
     ("scripts/effective_sample_size.py", ["results/effective_sample_size.csv"]),
 ]
+# Run times recorded by the author for runs whose JSON and log do not store one (seconds)
+RECORDED_SECONDS = {"scripts/reduced_baselines.py": 996, "scripts/run_vqc_val.py": 540,
+                    "scripts/classical_control.py": 151, "scripts/rf_feasible_breakdown.py": 91}
 # log file of a script when its name differs from the script name
 LOG_NAME = {"scripts/global_depolarizing_reference.py": "global_depol_reference_log.txt",
             "scripts/run_adaptive_attack.py": "adaptive_attack_log.txt",
@@ -136,8 +143,23 @@ def run_main(module, argv):
         plt.close("all")
 
 
+def check_code_committed():
+    # check_code_committed: stop if any .py file in scripts/ or src/ is untracked or differs from
+    # HEAD, so that the commit stored in the figures is the code that drew them
+    r = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", "--", *CODE_DIRS],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit(f"[0a] git status failed: {r.stderr.strip()}")
+    bad = [line for line in r.stdout.splitlines() if line.rstrip().endswith(".py")]
+    if bad:
+        raise SystemExit("[0a] uncommitted .py files in scripts/ or src/; commit them before drawing:\n"
+                         + "\n".join(bad))
+    print(f"[0a] commit {git('rev-parse', '--short', 'HEAD')}, scripts/ and src/ committed")
+
+
 def draw_all():
     # draw_all: run the three plotting scripts, check that every PDF and PNG exists, print the table
+    check_code_committed()
     from scripts import plot_a_of_p, plot_appendix, plot_r_of_p
     add_png_copies()
     run_main(plot_a_of_p, ["plot_a_of_p"])
@@ -204,13 +226,13 @@ def run_seconds(script, outputs):
             m = re.findall(r"(\d+(?:\.\d+)?) ?s\b", line)
             if m and ("total" in line.lower() or ";" in line):
                 return float(m[-1])
-    return None
+    return RECORDED_SECONDS.get(script)
 
 
 def fmt_time(s):
     # fmt_time: approximate run time in seconds, minutes or hours
     if s is None:
-        return "not logged"
+        return "not recorded"
     if s < 90:
         return f"~{s:.0f} s"
     if s < 5400:
