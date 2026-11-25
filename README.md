@@ -1,4 +1,4 @@
-# Quantum classifiers for intrusion detection: error mitigation vs. adversarial robustness under simulated noise
+# Does Quantum Error Mitigation Trade Adversarial Robustness for Detection Performance? An Evaluation of a Variational Quantum Intrusion Detector Under Device Noise
 
 This repository holds the code, results and figures of a study of a small variational quantum
 classifier (VQC, 4 qubits) for network intrusion detection on UNSW-NB15. It measures how
@@ -155,22 +155,27 @@ are not stored in git; step 4 rebuilds them.
 └── requirements.txt    # exact package versions
 ```
 
+Some code comments and docstrings are written in Spanish; all public documentation is in English.
+
 ## License
 
 MIT. See `LICENSE`.
 
 ## How to cite
 
-The paper is in preparation. A preprint reference will be added here.
-
 ```bibtex
 @misc{villagomez2026qmlids,
   author = {Villag{\'o}mez Rom{\'a}n, Mariano},
-  title  = {TODO: paper title},
+  title  = {Does Quantum Error Mitigation Trade Adversarial Robustness for Detection Performance?
+            An Evaluation of a Variational Quantum Intrusion Detector Under Device Noise},
   year   = {2026},
-  note   = {Preprint, TODO: arXiv identifier}
+  note   = {Manuscript in preparation}
 }
 ```
+
+M. Villagómez Román, "Does Quantum Error Mitigation Trade Adversarial Robustness for Detection
+Performance? An Evaluation of a Variational Quantum Intrusion Detector Under Device Noise,"
+2026. Manuscript in preparation.
 
 Dataset: N. Moustafa and J. Slay, "UNSW-NB15: a comprehensive data set for network intrusion
 detection systems (UNSW-NB15 network data set)," Military Communications and Information Systems
