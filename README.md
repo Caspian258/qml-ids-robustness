@@ -252,8 +252,10 @@ place is not listed here, not that the output is unused.
 | `scripts/eps_diagnostic.py` | Fix the epsilon grid of the attack on the ideal model (validation only) | `eps_diagnostic_val.csv`, `eps_grid.json` |  |
 | `scripts/run_a_of_p.py` | Clean performance A(p) under scaled FakeBrisbane noise, with and without mitigation | `a_of_p_seeds.csv`, `a_of_p_run.json`, `a_of_p_log.txt` | Figures `a_of_p`, `r_of_p`, `zne_only` |
 | `scripts/run_r_of_p.py` | Robustness R(p) to transfer attacks under the same noise and mitigation | `r_of_p_seeds.csv`, `r_of_p_run.json`, `r_of_p_log.txt` | Figures `r_of_p`, `asr_vs_eps`, `zne_only`, `asr_by_family`, `cairo` |
+| `scripts/run_zne_equal_shots.py` | A(p) and R(p) of the ZNE configurations with the same total number of shots as the configurations without ZNE (FakeBrisbane) | `zne_equal_shots.csv`, `zne_equal_shots_run.json`, `zne_equal_shots_log.txt` | Sec. V-B, VI-B |
 | `scripts/classical_control.py` | Feasible attack on logistic regression, random forest and VQC with the same inputs | `classical_control.csv`, `classical_control.json`, `classical_control_log.txt` | Figure `classical_control` |
 | `scripts/classical_control_matched_fpr.py` | Same comparison with all models at the same validation false positive rate | `classical_control_matched_fpr.csv`, `classical_control_matched_fpr_run.json`, `classical_control_matched_fpr_log.txt` | Figure `classical_control` |
+| `scripts/tuned_classical_control.py` | Feasible attack on logistic regression, random forest and gradient boosting tuned by cross-validation on the training rows, same inputs | `tuned_classical_control.csv`, `tuned_classical_control_run.json`, `tuned_classical_control_log.txt` | Sec. IV-C, VI-F, Table VI |
 | `scripts/rf_full_train_breakdown.py` | Feasible attack on the random forest trained on the full training set | `rf_full_train_breakdown.csv`, `rf_full_train_breakdown.json`, `rf_full_train_breakdown_log.txt` |  |
 | `scripts/run_test_final.py` | Single run of the noise and attack protocol on the test subsample | `test_final_seeds.csv`, `test_final_classical.csv`, `test_final_run.json`, `test_final_log.txt` |  |
 | `scripts/wilson_intervals.py` | 95% Wilson intervals for the main tables, from versioned CSV files | `wilson_intervals.csv`, `wilson_intervals_log.txt` | Figure `classical_control` |
@@ -262,6 +264,7 @@ place is not listed here, not that the output is unused.
 | `scripts/run_adaptive_attack.py` | Adaptive attack with the gradient of the noisy score, in selected cells | `adaptive_attack.csv`, `adaptive_attack_run.json`, `adaptive_attack_log.txt` | Table V (20-step column) |
 | `scripts/run_adaptive_restarts.py` | Stronger adaptive attack (random restarts, more steps) on the same flows | `adaptive_restarts.csv`, `adaptive_restarts_run.json`, `adaptive_restarts_log.txt` | Figure `cairo` |
 | `scripts/run_adaptive_restarts_brisbane_readout.py` | Stronger adaptive attack in one more cell (FakeBrisbane, readout mitigation) | `adaptive_brisbane_readout.csv`, `adaptive_brisbane_readout_run.json`, `adaptive_brisbane_readout_log.txt` | Table V (last row) |
+| `scripts/run_adaptive_shots.py` | Stronger adaptive attack recomputed in four cells, perturbations stored, transfer and adaptive perturbations evaluated with shots | `adaptive_shots.csv`, `adaptive_shots_run.json`, `adaptive_shots_perturbations.npz`, `adaptive_shots_log.txt` | Sec. IV-F, VI-E, Table V (shots columns) |
 
 **Checks (tests of the code)**
 
@@ -276,6 +279,7 @@ place is not listed here, not that the output is unused.
 | `scripts/check_zne.py` | Checks of folding and extrapolation | none |  |
 | `scripts/check_cairo.py` | Noise model and folding checks adapted to FakeCairoV2 | `check_cairo_log.txt` |  |
 | `scripts/check_adversarial.py` | Checks of the attack code and its constraints; stores the ideal ASR per variant | `adv_constraints_ideal_val.csv` | Figures `r_of_p`, `zne_only` |
+| `scripts/check_saturation.py` | Dense search over the feasible box of the free attack on the ideal model, compared with PGD | `check_saturation.csv`, `check_saturation_run.json`, `check_saturation_log.txt` | Sec. VI-C |
 
 **Post-hoc diagnostics** (decided after seeing earlier results; labelled post-hoc in their
 docstrings)
@@ -287,6 +291,8 @@ docstrings)
 | `scripts/logreg_margin_check.py` | Distance of detected attacks to the threshold under the feasible attack (counts only) | `logreg_margin_check_log.txt` | Section VI-F and Table VII (post hoc) |
 | `scripts/effective_sample_size.py` | Effective sample size of the repeated 4-angle inputs and adjusted Wilson intervals | `effective_sample_size.csv`, `effective_sample_size_log.txt` | Table VI and Appendix A (post hoc) |
 | `scripts/dedup_sensitivity.py` | Sensitivity of the cleaning to the deduplication key (counts only) | none | Appendix A (duplicate key check) |
+| `scripts/paired_test_adaptive.py` | Paired test and bootstrap intervals, over flows and over distinct input vectors, of the readout vs no-mitigation difference of the stronger adaptive attack | `paired_test_adaptive.csv`, `paired_test_adaptive_run.json`, `paired_test_adaptive_log.txt` | Sec. VI-E |
+| `scripts/tuned_union_check.py` | Union of searches of the feasible attack (as in `rf_feasible_breakdown.py`) on the tuned random forest and gradient boosting | `tuned_union_check.csv`, `tuned_union_check_run.json`, `tuned_union_check_log.txt` | Sec. VI-F, Table VI |
 
 **Figures**
 
