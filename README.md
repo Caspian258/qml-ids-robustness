@@ -136,7 +136,7 @@ Outputs without a folder are in `results/`. Steps 2 and 3 are Jupyter notebooks;
 `notebooks/` (for example with `jupyter lab`). `models/*.joblib` (serialized classical models)
 are not stored in git; step 4 rebuilds them.
 
-## Repository structure
+## Repository layout
 
 ```
 .
@@ -156,6 +156,132 @@ are not stored in git; step 4 rebuilds them.
 ```
 
 Some code comments and docstrings are written in Spanish; all public documentation is in English.
+
+### Top-level folders
+
+**`data/`.** `data/raw/` holds the two official UNSW-NB15 CSV files. They are not in git and
+are never modified. `data/processed/` holds the output of `src/preprocessing.py`. Only
+`category_levels.json` (the kept levels of each categorical column) is in git; the CSV files are
+rebuilt by that script.
+
+**`models/`.** Trained model parameters and the row selections that later steps read.
+`logreg_seed42.json` and `rf_seed42.json` describe the classical baselines on all features
+(the `.joblib` binaries are not in git). `vqc_input.json` holds the four VQC columns, the
+angle scaler and the row positions of the training, validation and test subsamples.
+`vqc_eval_split.json` holds the row positions of the evaluation set. `models/vqc/` holds the
+VQC weights for each number of layers and each initialisation seed. Row selections are stored
+as positions, not as copies of the data.
+
+**`notebooks/`.** Jupyter notebooks for the first phase: data exploration
+(`00_exploracion`), the classical baseline on all features (`01_baseline_clasico`), the error
+bars over seeds and the TTL ablation (`02_barras_error`), and the single test run of the
+classical baselines (`03_test`). Run them from `notebooks/`.
+
+**`results/`.** Result tables (CSV), run metadata (`*_run.json`, `*.json`) and the console
+log of each run (`*_log.txt`, written with `tee`). `results/figures/` holds the paper figures
+as PDF and PNG. Every result file is written by one script (listed below) or notebook (steps 2
+and 3 of "Repeat the experiments").
+
+**`scripts/`.** Entry points: data checks, model training, experiments, checks of the code,
+post-hoc diagnostics and plotting. Run them from the repository root as
+`python -m scripts.<name>`.
+
+**`src/`.** Library code imported by the scripts. Only `src/preprocessing.py` is also run
+directly.
+
+- `preprocessing.py`: cleaning, train/validation split and encoding of UNSW-NB15.
+- `reduction.py`: feature selection by mutual information with a redundancy filter, scaling to
+  angles and stratified subsamples.
+- `classical_baseline.py`: seeded split, classical models and column variants (TTL ablation).
+- `metrics.py`: operating points with thresholds chosen on validation.
+- `quantum_classifier.py`: the VQC, simulated exactly with a NumPy statevector and trained with
+  parameter-shift gradients.
+- `noise_models.py`: noise model of a fake IBM backend, with all error rates scaled by lambda.
+- `mitigation.py`: readout-error mitigation and zero-noise extrapolation (folding and
+  extrapolation).
+- `adversarial.py`: PGD and FGSM attacks in angle space, with or without feasibility
+  constraints.
+- `edge/`: empty placeholder.
+
+### Scripts
+
+Outputs are in `results/` unless another folder is given. Scripts marked "none" only print to
+the console. When a `*_log.txt` file exists for a script, it is the saved console output of
+that script. "Used in paper" gives the place in the manuscript (not in this repository) where
+the output is used; figure names are those of `results/figures/`. An empty cell means the
+place is not listed here, not that the output is unused.
+
+**Data preparation**
+
+| Script | Purpose | Output | Used in paper |
+|---|---|---|---|
+| `src/preprocessing.py` | Clean the official partition, split train/validation, encode | `data/processed/*.csv`, `data/processed/category_levels.json` |  |
+| `scripts/check_data.py` | Sanity check of the raw files (shape, columns, labels, missing values) | none |  |
+| `scripts/check_duplicates.py` | Duplicate counts of the raw files without the `id` column | none |  |
+| `scripts/reduced_baselines.py` | Classical baselines on reduced column sets; applies the rule that fixes the number of VQC inputs | `reduced_baselines_val_seeds.csv`, `reduced_selection.json` |  |
+| `scripts/build_vqc_input.py` | VQC columns, angle scaler and stratified subsamples | `models/vqc_input.json` |  |
+| `scripts/build_eval_split.py` | Evaluation set for the noise curves, disjoint from the validation subsample | `models/vqc_eval_split.json` |  |
+
+**Model training**
+
+| Script | Purpose | Output | Used in paper |
+|---|---|---|---|
+| `scripts/train_final_models.py` | Train and save the classical baselines on all features | `models/logreg_seed42.json`, `models/rf_seed42.json` (and `.joblib`, not in git) | Sections IV-B and V-E (full-feature baselines) |
+| `scripts/run_vqc_val.py` | Train the VQC for each number of layers and seed, apply the layer rule, train the same-rows baselines (validation only) | `vqc_val_seeds.csv`, `vqc_baselines_same_rows_val_seeds.csv`, `vqc_L_selection.json`, `models/vqc/` |  |
+
+**Main experiments**
+
+| Script | Purpose | Output | Used in paper |
+|---|---|---|---|
+| `scripts/run_vqc_test.py` | Single evaluation of the ideal VQC and the same-rows baselines on the test subsample | `vqc_test_seeds.csv`, `vqc_test_family_seeds.csv` |  |
+| `scripts/shot_noise_ideal.py` | Effect of finite shots on the ideal VQC, used to fix the number of shots | `shot_noise_ideal_val.csv` | Section V-B (choice of 4,096 shots) |
+| `scripts/eps_diagnostic.py` | Fix the epsilon grid of the attack on the ideal model (validation only) | `eps_diagnostic_val.csv`, `eps_grid.json` |  |
+| `scripts/run_a_of_p.py` | Clean performance A(p) under scaled FakeBrisbane noise, with and without mitigation | `a_of_p_seeds.csv`, `a_of_p_run.json`, `a_of_p_log.txt` | Figures `a_of_p`, `r_of_p`, `zne_only` |
+| `scripts/run_r_of_p.py` | Robustness R(p) to transfer attacks under the same noise and mitigation | `r_of_p_seeds.csv`, `r_of_p_run.json`, `r_of_p_log.txt` | Figures `r_of_p`, `asr_vs_eps`, `zne_only`, `asr_by_family`, `cairo` |
+| `scripts/classical_control.py` | Feasible attack on logistic regression, random forest and VQC with the same inputs | `classical_control.csv`, `classical_control.json`, `classical_control_log.txt` | Figure `classical_control` |
+| `scripts/classical_control_matched_fpr.py` | Same comparison with all models at the same validation false positive rate | `classical_control_matched_fpr.csv`, `classical_control_matched_fpr_run.json`, `classical_control_matched_fpr_log.txt` | Figure `classical_control` |
+| `scripts/rf_full_train_breakdown.py` | Feasible attack on the random forest trained on the full training set | `rf_full_train_breakdown.csv`, `rf_full_train_breakdown.json`, `rf_full_train_breakdown_log.txt` |  |
+| `scripts/run_test_final.py` | Single run of the noise and attack protocol on the test subsample | `test_final_seeds.csv`, `test_final_classical.csv`, `test_final_run.json`, `test_final_log.txt` |  |
+| `scripts/wilson_intervals.py` | 95% Wilson intervals for the main tables, from versioned CSV files | `wilson_intervals.csv`, `wilson_intervals_log.txt` | Figure `classical_control` |
+| `scripts/global_depolarizing_reference.py` | Analytic reference with a global depolarizing channel | `global_depol_reference.csv`, `global_depol_reference.json`, `global_depol_reference_log.txt` |  |
+| `scripts/run_cairo_sensitivity.py` | A(p) and R(p) with the FakeCairoV2 noise model (sensitivity analysis) | `cairo_sensitivity_seeds.csv`, `cairo_sensitivity_run.json`, `cairo_sensitivity_log.txt` | Figure `cairo` |
+| `scripts/run_adaptive_attack.py` | Adaptive attack with the gradient of the noisy score, in selected cells | `adaptive_attack.csv`, `adaptive_attack_run.json`, `adaptive_attack_log.txt` | Table V (20-step column) |
+| `scripts/run_adaptive_restarts.py` | Stronger adaptive attack (random restarts, more steps) on the same flows | `adaptive_restarts.csv`, `adaptive_restarts_run.json`, `adaptive_restarts_log.txt` | Figure `cairo` |
+| `scripts/run_adaptive_restarts_brisbane_readout.py` | Stronger adaptive attack in one more cell (FakeBrisbane, readout mitigation) | `adaptive_brisbane_readout.csv`, `adaptive_brisbane_readout_run.json`, `adaptive_brisbane_readout_log.txt` | Table V (last row) |
+
+**Checks (tests of the code)**
+
+| Script | Purpose | Output | Used in paper |
+|---|---|---|---|
+| `scripts/check_quantum_classifier.py` | Numerical checks of the VQC simulator and gradients on random data | none |  |
+| `scripts/compare_simulators.py` | Agreement and speed of three exact simulators of the VQC | none |  |
+| `scripts/time_vqc_circuit.py` | Timing of the VQC forward pass and gradient for each number of layers | none |  |
+| `scripts/check_noise_models.py` | Checks of the scaled noise model and the qubit rule (FakeBrisbane) | none |  |
+| `scripts/check_vqc_noise.py` | The trained VQC on the simulated chip matches the ideal simulator without noise | none |  |
+| `scripts/check_mitigation.py` | Checks of readout mitigation (algebra and calibration in Aer) | none |  |
+| `scripts/check_zne.py` | Checks of folding and extrapolation | none |  |
+| `scripts/check_cairo.py` | Noise model and folding checks adapted to FakeCairoV2 | `check_cairo_log.txt` |  |
+| `scripts/check_adversarial.py` | Checks of the attack code and its constraints; stores the ideal ASR per variant | `adv_constraints_ideal_val.csv` | Figures `r_of_p`, `zne_only` |
+
+**Post-hoc diagnostics** (decided after seeing earlier results; labelled post-hoc in their
+docstrings)
+
+| Script | Purpose | Output | Used in paper |
+|---|---|---|---|
+| `scripts/rf_feasible_breakdown.py` | Which column drives the feasible attack on the random forest, and how small the perturbation can be | `rf_feasible_breakdown.csv`, `rf_feasible_breakdown.json`, `rf_feasible_breakdown_log.txt` |  |
+| `scripts/cairo_readout_diagnostic.py` | Estimated readout matrices and a model without readout error, FakeCairoV2 and FakeBrisbane | `cairo_readout_diagnostic.csv`, `cairo_readout_diagnostic_log.txt` | Section VI-D (post hoc) |
+| `scripts/logreg_margin_check.py` | Distance of detected attacks to the threshold under the feasible attack (counts only) | `logreg_margin_check_log.txt` | Section VI-F and Table VII (post hoc) |
+| `scripts/effective_sample_size.py` | Effective sample size of the repeated 4-angle inputs and adjusted Wilson intervals | `effective_sample_size.csv`, `effective_sample_size_log.txt` | Table VI and Appendix A (post hoc) |
+| `scripts/dedup_sensitivity.py` | Sensitivity of the cleaning to the deduplication key (counts only) | none | Appendix A (duplicate key check) |
+
+**Figures**
+
+| Script | Purpose | Output | Used in paper |
+|---|---|---|---|
+| `scripts/plot_a_of_p.py` | A(p) figure | `figures/a_of_p.pdf`, `figures/a_of_p.png` | Figure `a_of_p` |
+| `scripts/plot_r_of_p.py` | R(p) figure | `figures/r_of_p.pdf` | Figure `r_of_p` |
+| `scripts/plot_appendix.py` | Appendix figures | `figures/asr_vs_eps.pdf`, `figures/zne_only.pdf`, `figures/asr_by_family.pdf`, `figures/classical_control.pdf`, `figures/cairo.pdf` | Figures `asr_vs_eps`, `zne_only`, `asr_by_family`, `classical_control`, `cairo` |
+| `scripts/reproduce_figures.py` | Redraw every figure (PDF and PNG) from versioned CSV files; list the experiment order | `figures/*.pdf`, `figures/*.png`, `reproduce_figures_log.txt` | All figures |
 
 ## License
 
