@@ -1,4 +1,4 @@
-# Does Quantum Error Mitigation Trade Adversarial Robustness for Detection Performance? An Evaluation of a Variational Quantum Intrusion Detector Under Device Noise
+# Does Quantum Error Mitigation Trade Adversarial Robustness for Detection Performance? An Evaluation of a Variational Quantum Intrusion Detector Under Simulated Device Noise
 
 This repository holds the code, results and figures of a study of a small variational quantum
 classifier (VQC, 4 qubits) for network intrusion detection on UNSW-NB15. It measures how
@@ -167,14 +167,14 @@ MIT. See `LICENSE`.
 @misc{villagomez2026qmlids,
   author = {Villag{\'o}mez Rom{\'a}n, Mariano},
   title  = {Does Quantum Error Mitigation Trade Adversarial Robustness for Detection Performance?
-            An Evaluation of a Variational Quantum Intrusion Detector Under Device Noise},
+            An Evaluation of a Variational Quantum Intrusion Detector Under Simulated Device Noise},
   year   = {2026},
   note   = {Manuscript in preparation}
 }
 ```
 
 M. Villagómez Román, "Does Quantum Error Mitigation Trade Adversarial Robustness for Detection
-Performance? An Evaluation of a Variational Quantum Intrusion Detector Under Device Noise,"
+Performance? An Evaluation of a Variational Quantum Intrusion Detector Under Simulated Device Noise,"
 2026. Manuscript in preparation.
 
 Dataset: N. Moustafa and J. Slay, "UNSW-NB15: a comprehensive data set for network intrusion
