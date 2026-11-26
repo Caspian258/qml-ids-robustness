@@ -1,0 +1,5 @@
+analysis,unit,n_units,both,b_readout_only,c_none_only,neither,p_exact,D,ci_lo,ci_hi,verdict,commit
+flows: exact McNemar,flow,300,170.0,20.0,1.0,109.0,2.09808349609375e-05,0.06333333333333334,,,"a real difference, of a size compatible with the tolerance",8f684ba
+flows: paired bootstrap,flow,300,,,,,,0.06333333333333334,0.03666666666666667,0.09333333333333334,"a real difference, of a size compatible with the tolerance",8f684ba
+vectors: cluster bootstrap,distinct vector,258,,,,,,0.06333333333333334,0.03484320557491289,0.09665427509293681,"a real difference, of a size compatible with the tolerance",8f684ba
+vectors: exact McNemar (majority),distinct vector,258,170.0,20.0,1.0,67.0,2.09808349609375e-05,0.07364341085271318,,,"a real difference, of a size compatible with the tolerance",8f684ba

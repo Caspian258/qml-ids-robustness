@@ -1,0 +1,15 @@
+[0a] commit 8f684ba, tree clean; runs c48f18c (no QEM) and eb96775 (readout); same attack_index (300 flows); strong evasions 171/300 (no QEM), 190/300 (readout); 258 distinct input vectors; eps = 0.372 (3 s)
+[0b] OK b = 20, c = 1, exact McNemar p = 2.098e-05
+
+FakeBrisbane lambda = 16, eps = 0.372, strong attack (5 x 50), readout vs no QEM:
+                         analysis  n_units  both  b_readout_only  c_none_only  neither   p_exact       D   ci_lo   ci_hi
+             flows: exact McNemar      300   170              20            1      109 2.098e-05 0.06333     NaN     NaN
+          flows: paired bootstrap      300   NaN             NaN          NaN      NaN       NaN 0.06333 0.03667 0.09333
+       vectors: cluster bootstrap      258   NaN             NaN          NaN      NaN       NaN 0.06333 0.03484 0.09665
+vectors: exact McNemar (majority)      258   170              20            1       67 2.098e-05 0.07364     NaN     NaN
+
+Vectors with mixed outcomes among their flows: readout 0, no QEM 0, either 0 (of 258; 6 vectors have more than one flow)
+
+Rule (cluster bootstrap CI [0.0348, 0.0967], tolerance 0.05) -> a real difference, of a size compatible with the tolerance
+
+Outputs: results/paired_test_adaptive.csv, results/paired_test_adaptive_run.json; 3.3 s
