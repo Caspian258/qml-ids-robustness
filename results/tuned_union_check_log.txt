@@ -1,0 +1,12 @@
+[0a] commit abc0345, tree clean
+[0b] OK default RF: AUC 0.9615, n 2285, union lower bound at eps = 1.0 0.5716 = results/rf_feasible_breakdown.csv (66 s)
+[0c] OK tuned models rebuilt from results/tuned_classical_control_run.json reproduce results/tuned_classical_control.csv (6 s): rf {'max_depth': 8, 'max_features': None, 'min_samples_leaf': 1}, AUC 0.9627, n 2315, 21 x 21 ASR 0.1093; gbdt {'learning_rate': 0.03, 'max_leaf_nodes': 31, 'min_samples_leaf': 20}, AUC 0.9633, n 2282, 21 x 21 ASR 0.2954
+    rf: union done (61 s)
+    gbdt: union done (220 s)
+
+Tuned models, attack B, evaluation set, own, coverage threshold, eps = 1.0 (union accumulated over [0.0844, 0.138, 0.227, 0.372, 0.61, 1.0]):
+model  ASR_G21_n  ASR_G21_k  ASR_G21  ASR_union_k  ASR_union  ASR_union_lo  ASR_union_hi  n_union_only  n_G21_only  n_groups  k_groups  rate_groups  wilson_lo_groups  wilson_hi_groups  mixed_outcome_groups generic_group
+   rf       2315        253   0.1093          687     0.2968        0.2785        0.3157           434           0      1957       336       0.1717            0.1556            0.1890                     0        evaded
+ gbdt       2282        674   0.2954          829     0.3633        0.3438        0.3832           155           0      1907       829       0.4347            0.4126            0.4571                     0    not evaded
+
+Outputs: results/tuned_union_check.csv, results/tuned_union_check_run.json; 354.6 s
