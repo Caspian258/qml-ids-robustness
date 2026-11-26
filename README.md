@@ -15,6 +15,9 @@ readiness level 3 or below, and it does not claim any quantum advantage.
 - Python 3.14 (tested with 3.14.8 on Fedora Linux).
 - The exact package versions are in `requirements.txt`.
 
+Check that `python3 --version` prints 3.14 before you create the environment; if another
+environment is already active, `python3` may point to its interpreter instead.
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -72,7 +75,18 @@ python -m scripts.reproduce_figures
 
 It writes a PDF (paper) and a PNG (slides) of each figure to `results/figures/` and prints a
 table of figure, script, input CSV and SHA-256 of each CSV. It stops if any `.py` file in
-`scripts/` or `src/` is not committed, so the commit stored in each PDF is the code that drew it.
+`scripts/` or `src/` is not committed. Every PDF except `a_of_p.pdf` stores in its `Subject`
+field the commit that drew it; `scripts/plot_a_of_p.py` does not write that field.
+
+A new run does not give byte-identical PDFs: the `CreationDate` field always changes, and the
+`Subject` field changes when the run is made from a different commit. The figure content and
+the PNG files are identical to the committed ones. After the run, the PDFs in
+`results/figures/` show as modified in git, and the experiment scripts refuse to run with a
+dirty tree. To restore the committed PDFs:
+
+```bash
+git checkout -- results/figures
+```
 
 | Figure | Script | Input CSV (`results/`) | Commit |
 |---|---|---|---|
@@ -84,8 +98,8 @@ table of figure, script, input CSV and SHA-256 of each CSV. It stops if any `.py
 | `classical_control` (appendix) | `scripts/plot_appendix.py` | `classical_control.csv`, `wilson_intervals.csv`, `classical_control_matched_fpr.csv` | `a0998d4` |
 | `cairo` (appendix) | `scripts/plot_appendix.py` | `cairo_sensitivity_seeds.csv`, `r_of_p_seeds.csv`, `adaptive_restarts.csv` | `a0998d4` |
 
-Commit: the code that drew the figures (stored in the PDF metadata). The figure files were added
-to git in commit `a7af3c6`.
+Commit: the code that drew the figures (stored in the PDF metadata, except for `a_of_p`). The
+figure files were added to git in commit `a7af3c6`.
 
 ## Repeat the experiments
 
