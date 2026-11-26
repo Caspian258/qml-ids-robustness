@@ -1,0 +1,16 @@
+[0a] commit eb96775, tree clean; previous runs d1c8565 and c48f18c; 7 cells = existing exact rows; 2266 attacks detected in every cell; redrawn 300 flows = stored positions (258 distinct inputs); thresholds and random starts = stored; eps = 0.372 (140 s)
+[0b] OK FakeBrisbane/lam16/readout: (a) transfer and (b) 1 start x 20 steps = run_adaptive_attack (outcome of every flow, fingerprint of (b); 89 s)
+[0e] OK FakeBrisbane/lam16/none: 5 starts x 50 steps reproduces run_adaptive_restarts (final points SHA-256, every start and flow; ASR_strong = 0.5700; 949 s)
+    FakeBrisbane/lam16/readout   strong attack done (952 s)
+[0c] OK strong ASR >= 20-step adaptive ASR in the readout cell
+
+Exact ASR at eps = 0.372 on the same 300 flows:
+     backend  lam  config          attack  starts  steps  n_evaded    ASR  AUC_clean_exact
+FakeBrisbane 16.0 readout        transfer       1     20       190 0.6333           0.8037
+FakeBrisbane 16.0 readout        adaptive       1     20       190 0.6333           0.8037
+FakeBrisbane 16.0 readout adaptive_strong       5     50       190 0.6333           0.8037
+FakeBrisbane 16.0    none adaptive_strong       5     50       171 0.5700           0.7863
+
+D = ASR_strong(readout) - ASR_strong(none) = 0.6333 - 0.5700 = 0.0633 (tolerance 0.05) -> small trade-off in this cell
+
+Outputs: results/adaptive_brisbane_readout.csv, results/adaptive_brisbane_readout_run.json; 2130.0 s

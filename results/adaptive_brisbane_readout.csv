@@ -1,0 +1,5 @@
+backend,lam,config,eps,N,attack,starts,steps,thr_cov_R,n_flows,n_evaded,ASR,AUC_clean_exact,D_strong_readout_minus_none,verdict,commit
+FakeBrisbane,16.0,readout,0.372,exact,transfer,1,20,0.39817218025398166,300,190,0.6333333333333333,0.8036995873942309,0.06333333333333334,small trade-off in this cell,eb96775
+FakeBrisbane,16.0,readout,0.372,exact,adaptive,1,20,0.39817218025398166,300,190,0.6333333333333333,0.8036995873942309,0.06333333333333334,small trade-off in this cell,eb96775
+FakeBrisbane,16.0,readout,0.372,exact,adaptive_strong,5,50,0.39817218025398166,300,190,0.6333333333333333,0.8036995873942309,0.06333333333333334,small trade-off in this cell,eb96775
+FakeBrisbane,16.0,none,0.372,exact,adaptive_strong,5,50,0.47956313614491547,300,171,0.57,0.7862835958627994,0.06333333333333334,small trade-off in this cell,eb96775
