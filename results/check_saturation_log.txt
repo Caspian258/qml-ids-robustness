@@ -1,0 +1,14 @@
+[0a] commit 8fce334, tree clean; evaluation set and ideal perturbations = R(p) (setup); thr_cov = 0.32857122070698885; tensor 3x3x3x3 = simulator on 10000 random points (max 1.2e-15, tolerance 1e-10; 3 s)
+[0b] OK 20-step PGD (free, eps = 1.0) reproduces the stored ASRs: V 0.7635 on 2321 flows, E 0.7685 on 2311 flows (1 s)
+    population V: search done (33 s)
+    population E: search done (32 s)
+[0c] OK grid minimum: tensor = simulator (max 4.7e-16); all points inside the box; no flow evaded by PGD only
+
+Ideal exact ASR, free attack, eps = 1.0, thr_cov = 0.328571 (V = validation subsample, E = evaluation set):
+population  n_detected  ASR_PGD  ASR_search      gain  n_search_only  n_pgd_only  ASR_grid_only  ASR_refine_only  n_not_evaded  margin_min  margin_median
+         V        2321   0.7635      0.7639 0.0004308              1           0         0.7639           0.7639           548      0.1156         0.1994
+         E        2311   0.7685      0.7685         0              0           0         0.7685           0.7685           535     0.07112         0.1994
+
+Rule: gain V 0.0004, E 0.0000 (tolerance 0.01) -> saturation explained by the box geometry
+
+Outputs: results/check_saturation.csv, results/check_saturation_run.json; 69.2 s
