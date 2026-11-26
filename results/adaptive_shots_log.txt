@@ -1,0 +1,54 @@
+[0a] commit f266a91, tree clean; stored runs d1c8565, c48f18c, eb96775; 7 cells = existing exact rows; redrawn 300 flows = stored positions (258 distinct inputs); exact thresholds and random starts = stored; flows detected in the 4 cells; shot rows for seeds 42-46 in every cell; eps = 0.372 (123 s)
+[0c] OK FakeCairoV2/lam0/none        seeds 42-46: shot threshold, transfer ASR, TPR_adv, n_det and floor ASR = stored rows
+[0c] OK FakeCairoV2/lam16/readout    seeds 42-46: shot threshold, transfer ASR, TPR_adv, n_det and floor ASR = stored rows
+[0c] OK FakeBrisbane/lam16/none      seeds 42-46: shot threshold, transfer ASR, TPR_adv, n_det and floor ASR = stored rows
+[0c] OK FakeBrisbane/lam16/readout   seeds 42-46: shot threshold, transfer ASR, TPR_adv, n_det and floor ASR = stored rows
+[0c] max difference 0.0e+00 (tolerance 1e-12; 62 s)
+[0b] OK FakeCairoV2/lam0/none        strong attack = stored (final points SHA-256, every start and flow; 181/300 evaded; 196 s)
+[0b] OK FakeCairoV2/lam16/readout    strong attack = stored (final points SHA-256, every start and flow; 146/300 evaded; 451 s)
+[0b] OK FakeBrisbane/lam16/none      strong attack = stored (final points SHA-256, every start and flow; 171/300 evaded; 1422 s)
+[0b] OK FakeBrisbane/lam16/readout   strong attack = stored (final points SHA-256, every start and flow; 190/300 evaded; 1201 s)
+
+Shots (4096), eps = 0.372, same 300 flows; ASR conditioned on clean shot detection:
+     backend  lam  config  seed  n_det  ASR_floor  ASR_transfer  ASR_adaptive  excess_transfer  excess_adaptive  TPR_drop_transfer  TPR_drop_adaptive
+ FakeCairoV2  0.0    none    42    300     0.0033        0.5567        0.5767           0.5533           0.5733             0.5567             0.5767
+ FakeCairoV2  0.0    none    43    300     0.0000        0.5533        0.5567           0.5533           0.5567             0.5533             0.5567
+ FakeCairoV2  0.0    none    44    299     0.0033        0.5753        0.5585           0.5719           0.5552             0.5733             0.5567
+ FakeCairoV2  0.0    none    45    300     0.0000        0.5700        0.5733           0.5700           0.5733             0.5700             0.5733
+ FakeCairoV2  0.0    none    46    300     0.0000        0.5267        0.5100           0.5267           0.5100             0.5267             0.5100
+ FakeCairoV2 16.0 readout    42    299     0.0234        0.3946        0.4214           0.3712           0.3980             0.3933             0.4200
+ FakeCairoV2 16.0 readout    43    295     0.0203        0.3356        0.3864           0.3153           0.3661             0.3267             0.3767
+ FakeCairoV2 16.0 readout    44    292     0.0240        0.4075        0.3938           0.3836           0.3699             0.3900             0.3833
+ FakeCairoV2 16.0 readout    45    296     0.0101        0.3074        0.3277           0.2973           0.3176             0.2967             0.3167
+ FakeCairoV2 16.0 readout    46    294     0.0136        0.3912        0.3401           0.3776           0.3265             0.3800             0.3267
+FakeBrisbane 16.0    none    42    295     0.0136        0.4644        0.4644           0.4508           0.4508             0.4533             0.4567
+FakeBrisbane 16.0    none    43    296     0.0203        0.4291        0.4358           0.4088           0.4155             0.4233             0.4200
+FakeBrisbane 16.0    none    44    296     0.0101        0.4392        0.3885           0.4291           0.3784             0.4333             0.3833
+FakeBrisbane 16.0    none    45    293     0.0102        0.4676        0.4130           0.4573           0.4027             0.4500             0.3933
+FakeBrisbane 16.0    none    46    295     0.0203        0.3932        0.4441           0.3729           0.4237             0.3867             0.4333
+FakeBrisbane 16.0 readout    42    295     0.0203        0.4407        0.4475           0.4203           0.4271             0.4333             0.4400
+FakeBrisbane 16.0 readout    43    295     0.0271        0.4475        0.4305           0.4203           0.4034             0.4400             0.4167
+FakeBrisbane 16.0 readout    44    295     0.0169        0.4407        0.4237           0.4237           0.4068             0.4300             0.4167
+FakeBrisbane 16.0 readout    45    293     0.0102        0.4334        0.3481           0.4232           0.3379             0.4167             0.3333
+FakeBrisbane 16.0 readout    46    293     0.0205        0.3959        0.4505           0.3754           0.4300             0.3833             0.4367
+
+Mean (and s.d.) over the 5 seeds:
+     backend  lam  config  n_det  ASR_floor  ASR_transfer  ASR_adaptive  excess_transfer  excess_adaptive  adaptive_minus_transfer  TPR_drop_transfer  TPR_drop_adaptive  n_det_sd  ASR_floor_sd  ASR_transfer_sd  ASR_adaptive_sd  excess_transfer_sd  excess_adaptive_sd  adaptive_minus_transfer_sd  TPR_drop_transfer_sd  TPR_drop_adaptive_sd
+ FakeCairoV2  0.0    none  299.8     0.0013        0.5564        0.5550           0.5550           0.5537                  -0.0013             0.5560             0.5547    0.4472        0.0018           0.0189           0.0267              0.0182              0.0259                      0.0156                0.0185                0.0266
+ FakeCairoV2 16.0 readout  295.2     0.0183        0.3673        0.3739           0.3490           0.3556                   0.0066             0.3573             0.3647    2.5884        0.0061           0.0434           0.0390              0.0397              0.0332                      0.0396                0.0433                0.0427
+FakeBrisbane 16.0    none  295.0     0.0149        0.4387        0.4292           0.4238           0.4142                  -0.0095             0.4293             0.4173    1.2247        0.0051           0.0302           0.0293              0.0343              0.0267                      0.0440                0.0268                0.0298
+FakeBrisbane 16.0 readout  294.2     0.0190        0.4316        0.4201           0.4126           0.4010                  -0.0116             0.4207             0.4087    1.0954        0.0061           0.0206           0.0418              0.0208              0.0372                      0.0505                0.0225                0.0435
+
+Rule (i), mean of ASR_adaptive - ASR_transfer (tolerance 0.05):
+  FakeCairoV2/lam16/readout    +0.0066 -> paper reading holds (shot drop is random decisions)
+  FakeBrisbane/lam16/none      -0.0095 -> paper reading holds (shot drop is random decisions)
+  FakeBrisbane/lam16/readout   -0.0116 -> paper reading holds (shot drop is random decisions)
+
+Rule (ii), D_shots = ASR_adaptive(readout) - ASR_adaptive(none), FakeBrisbane lambda = 16: -0.0091 (s.d. over seeds 0.0367; tolerance 0.05) -> trade-off only with exact values
+
+Descriptive: ASR of FakeCairoV2 lambda = 0 minus ASR of each cell (mean over seeds):
+  FakeCairoV2/lam16/readout    transfer +0.1891, adaptive +0.1811
+  FakeBrisbane/lam16/none      transfer +0.1177, adaptive +0.1259
+  FakeBrisbane/lam16/readout   transfer +0.1248, adaptive +0.1350
+
+Outputs: results/adaptive_shots.csv, results/adaptive_shots_run.json, results/adaptive_shots_perturbations.npz; 3462.8 s
