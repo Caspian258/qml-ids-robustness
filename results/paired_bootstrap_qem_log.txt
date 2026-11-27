@@ -1,0 +1,18 @@
+[0a] commit d0bb0b9, tree clean; per-flow data of commit d0bb0b9 (SHA-256 checked)
+[0b] OK weighted AUC with unit weights = roc_auc_score in every cell
+[0c] OK point means = paper: AUC 16 none/- 0.7636, AUC 16 readout/- 0.7894, AUC 16 both/richardson 0.7672, AUC 24 none/- 0.5839, AUC 24 readout/- 0.6817, R 16 none/- 0.5770, R 16 readout/- 0.5733, R 16 both/richardson 0.6635, R 24 none/- 0.8503, R 24 readout/- 0.8128, floor 0 readout/- 0.0029, floor 0 both/richardson 0.0076
+    row bootstrap done (30 s)
+    cluster bootstrap done (20 s)
+
+Post hoc comparisons, shots, policy R, eps = 0.372; 95 % percentile CI, B = 10000, seed 2026
+ID  metric  lam  difference                            point  CI rows             CI distinct vectors reading
+C1  AUC      16  readout/- - none/-                 +0.0257  [+0.0230, +0.0284] [+0.0199, +0.0316] different from zero
+C2  AUC      24  readout/- - none/-                 +0.0977  [+0.0923, +0.1029] [+0.0875, +0.1065] different from zero
+C3  AUC      16  both/richardson - readout/-        -0.0222  [-0.0243, -0.0199] [-0.0275, -0.0171] different from zero
+C4  R        16  readout/- - none/-                 -0.0037  [-0.0104, +0.0029] [-0.0107, +0.0030] not distinguishable from zero; equivalent within the tolerance
+C5  R        16  both/richardson - readout/-        +0.0901  [+0.0828, +0.0978] [+0.0739, +0.1059] different from zero
+C6  R        24  readout/- - none/-                 -0.0375  [-0.0436, -0.0316] [-0.0486, -0.0267] different from zero
+C7  floor     0  both/richardson - readout/-        +0.0047  [+0.0032, +0.0063] [+0.0031, +0.0066] different from zero
+Clusters: {'normal': 1814, 'attack': 2052}; 12 input vectors occur with both labels and form two clusters each.
+
+Outputs: results/paired_bootstrap_qem.json; 50.1 s

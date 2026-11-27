@@ -1,0 +1,157 @@
+{
+  "commit": "d0bb0b9",
+  "dirty": false,
+  "rule": "docs_rules/paired_bootstrap_rule.md",
+  "post_hoc": true,
+  "input": {
+    "npz": "results/per_flow_qem.npz",
+    "npz_sha256": "422c8faddcf16a832c33804f4301db46599b42de436af9329a9ea4442f6323a8",
+    "dump_commit": "d0bb0b9"
+  },
+  "bootstrap": {
+    "B": 10000,
+    "seed": 2026,
+    "level": 0.95,
+    "chunk": 250,
+    "interval": "percentile",
+    "rows": "stratified by label",
+    "clusters": "(input vector, label) groups, stratified by label"
+  },
+  "clusters": {
+    "normal": 1814,
+    "attack": 2052
+  },
+  "point_checks": {
+    "AUC|16|none/-": 0.7636101147649852,
+    "AUC|16|readout/-": 0.7893502499777463,
+    "AUC|16|both/richardson": 0.7671920457958462,
+    "AUC|24|none/-": 0.583921455051715,
+    "AUC|24|readout/-": 0.6816593117430945,
+    "R|16|none/-": 0.5770447010254561,
+    "R|16|readout/-": 0.573320419776318,
+    "R|16|both/richardson": 0.6634674837856009,
+    "R|24|none/-": 0.8503250228966146,
+    "R|24|readout/-": 0.8127863473555645,
+    "floor|0|readout/-": 0.0029423437378384805,
+    "floor|0|both/richardson": 0.007630209167721216
+  },
+  "results": {
+    "C1": {
+      "metric": "AUC",
+      "lambda": 16.0,
+      "difference": "readout/- - none/-",
+      "point": 0.025740135212761084,
+      "ci_rows": [
+        0.023008652841843887,
+        0.02842708139213938
+      ],
+      "ci_clusters": [
+        0.019857040257056573,
+        0.03161478468197901
+      ],
+      "reading": "different from zero",
+      "cluster_ci_contradicts_rows": false
+    },
+    "C2": {
+      "metric": "AUC",
+      "lambda": 24.0,
+      "difference": "readout/- - none/-",
+      "point": 0.09773785669137947,
+      "ci_rows": [
+        0.09227228274477937,
+        0.10285236471839654
+      ],
+      "ci_clusters": [
+        0.08753932487329888,
+        0.10654268806549458
+      ],
+      "reading": "different from zero",
+      "cluster_ci_contradicts_rows": false
+    },
+    "C3": {
+      "metric": "AUC",
+      "lambda": 16.0,
+      "difference": "both/richardson - readout/-",
+      "point": -0.022158204181900065,
+      "ci_rows": [
+        -0.02432876716495712,
+        -0.019946035609741314
+      ],
+      "ci_clusters": [
+        -0.027462879176414354,
+        -0.017058527207881705
+      ],
+      "reading": "different from zero",
+      "cluster_ci_contradicts_rows": false
+    },
+    "C4": {
+      "metric": "R",
+      "lambda": 16.0,
+      "difference": "readout/- - none/-",
+      "point": -0.0037242812491381505,
+      "ci_rows": [
+        -0.010359597684670445,
+        0.0028805873411578363
+      ],
+      "ci_clusters": [
+        -0.010651081288427166,
+        0.0029598074510951847
+      ],
+      "reading": "not distinguishable from zero; equivalent within the tolerance",
+      "cluster_ci_contradicts_rows": false
+    },
+    "C5": {
+      "metric": "R",
+      "lambda": 16.0,
+      "difference": "both/richardson - readout/-",
+      "point": 0.09014706400928296,
+      "ci_rows": [
+        0.08277753505725062,
+        0.09776527313166392
+      ],
+      "ci_clusters": [
+        0.07390047437867127,
+        0.10594315057704291
+      ],
+      "reading": "different from zero",
+      "cluster_ci_contradicts_rows": false
+    },
+    "C6": {
+      "metric": "R",
+      "lambda": 24.0,
+      "difference": "readout/- - none/-",
+      "point": -0.03753867554105006,
+      "ci_rows": [
+        -0.043580908819833154,
+        -0.03160113342782292
+      ],
+      "ci_clusters": [
+        -0.0486140585505202,
+        -0.026660388867062464
+      ],
+      "reading": "different from zero",
+      "cluster_ci_contradicts_rows": false
+    },
+    "C7": {
+      "metric": "floor",
+      "lambda": 0.0,
+      "difference": "both/richardson - readout/-",
+      "point": 0.004687865429882736,
+      "ci_rows": [
+        0.0032000772618792504,
+        0.006278876844008767
+      ],
+      "ci_clusters": [
+        0.0030999580582858036,
+        0.00656341357558239
+      ],
+      "reading": "different from zero",
+      "cluster_ci_contradicts_rows": false
+    }
+  },
+  "elapsed_s": 50.1,
+  "versions": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1"
+  }
+}
