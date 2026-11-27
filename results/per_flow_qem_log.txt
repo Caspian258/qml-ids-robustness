@@ -1,0 +1,9 @@
+[0a] commit d0bb0b9, tree clean; evaluation set 5000 flows (2438 attacks); [0e] clusters {'normal': 1814, 'attack': 2052}
+[0b] OK free@0.372 perturbation = R(p) fingerprint
+[0c] OK lam = 0 reproduces the validation AUC (0.812970)
+    lam = 0.0  [0d] OK 3 configurations x 5 seeds = stored rows (73 s)
+    lam = 16.0 [0d] OK 3 configurations x 5 seeds = stored rows (208 s)
+    lam = 24.0 [0d] OK 3 configurations x 5 seeds = stored rows (215 s)
+[0d] max difference to the stored rows 1.1e-16 (tolerance 1e-12)
+
+Outputs: results/per_flow_qem.npz, results/per_flow_qem_run.json; 497.5 s

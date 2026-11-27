@@ -1,0 +1,55 @@
+{
+  "commit": "d0bb0b9",
+  "dirty": false,
+  "rule": "docs_rules/paired_bootstrap_rule.md",
+  "val_csv_sha256": "2d90c5faf924ffec949149e4801b57963fade68207ea2caea39425adb52ec7c6",
+  "chain": [
+    112,
+    126,
+    125,
+    124
+  ],
+  "lambdas": [
+    0.0,
+    16.0,
+    24.0
+  ],
+  "configs": [
+    "none/-",
+    "readout/-",
+    "both/richardson"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "shots": 4096,
+  "eps": 0.372,
+  "variant": "free",
+  "perturbation_sha256": "677f5ff3f74300827f9d29a5f4966b3712d8d7190fbed3fed15f87d8ef4ace69",
+  "clusters": {
+    "normal": 1814,
+    "attack": 2052
+  },
+  "inputs_sha256": {
+    "results/a_of_p_seeds.csv": "e173197485c9d12837faaf377121e02c45e648051b5f47fc82156f2a61825280",
+    "results/r_of_p_seeds.csv": "df6e0d7d69f69737b81e60bf78c62729832eddc8f1b9db42d76a242389483b88",
+    "results/r_of_p_run.json": "37a50e67a9a4f04d55291bbfc824ab124086921b99dd8442483e288272bb8b01"
+  },
+  "checks": {
+    "max_diff_stored_rows": 1.1102230246251565e-16,
+    "tol": 1e-12
+  },
+  "npz_sha256": "422c8faddcf16a832c33804f4301db46599b42de436af9329a9ea4442f6323a8",
+  "elapsed_s": 497.5,
+  "versions": {
+    "qiskit": "2.4.2",
+    "qiskit-aer": "0.17.2",
+    "qiskit-ibm-runtime": "0.51.0",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1"
+  }
+}
