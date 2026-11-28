@@ -164,6 +164,7 @@ are not stored in git; step 4 rebuilds them.
 │   └── figures/        # paper figures, PDF and PNG
 ├── scripts/            # experiment, check and plotting scripts (run with python -m scripts.<name>)
 ├── src/                # preprocessing, classifiers, noise models, error mitigation, attacks, metrics
+├── SUPPLEMENT.md       # supplementary material cited by the paper
 ├── LICENSE
 ├── README.md
 └── requirements.txt    # exact package versions
