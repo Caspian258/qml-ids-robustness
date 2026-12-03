@@ -82,7 +82,7 @@ def main():
     ax_a.plot([], [], linestyle="--", color=MUTED, label=r"Exact ($N=\infty$)")   # entrada de leyenda
     ax_a.axhline(0.5, color=MUTED, linewidth=0.8, linestyle=":")
     ax_a.text(0.02, 0.5, "chance", color=MUTED, fontsize=7, va="bottom", transform=ax_a.get_yaxis_transform())
-    style_axis(ax_a, "AUC (evaluation set)", "(a) Ranking: AUC, threshold-free (policy R)")
+    style_axis(ax_a, "AUC (evaluation set)", r"(a) Clean AUC, threshold re-chosen at each $\lambda$ (policy R)")
 
     plot_panel(ax_b, df, "FPR_cov_F")
     ax_b.set_ylim(0.55, 1.03)
