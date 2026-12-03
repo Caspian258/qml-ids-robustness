@@ -1,4 +1,4 @@
-# Does Quantum Error Mitigation Trade Adversarial Robustness for Detection Performance? An Evaluation of a Variational Quantum Intrusion Detector Under Simulated Device Noise
+# Quantum Error Mitigation and Adversarial Robustness of a Variational Quantum Intrusion Detector Under Device Noise
 
 This repository holds the code, results and figures of a study of a small variational quantum
 classifier (VQC, 4 qubits) for network intrusion detection on UNSW-NB15. It measures how
@@ -253,7 +253,7 @@ place is not listed here, not that the output is unused.
 | `scripts/eps_diagnostic.py` | Fix the epsilon grid of the attack on the ideal model (validation only) | `eps_diagnostic_val.csv`, `eps_grid.json` |  |
 | `scripts/run_a_of_p.py` | Clean performance A(p) under scaled FakeBrisbane noise, with and without mitigation | `a_of_p_seeds.csv`, `a_of_p_run.json`, `a_of_p_log.txt` | Figures `a_of_p`, `r_of_p`, `zne_only` |
 | `scripts/run_r_of_p.py` | Robustness R(p) to transfer attacks under the same noise and mitigation | `r_of_p_seeds.csv`, `r_of_p_run.json`, `r_of_p_log.txt` | Figures `r_of_p`, `asr_vs_eps`, `zne_only`, `asr_by_family`, `cairo` |
-| `scripts/run_zne_equal_shots.py` | A(p) and R(p) of the ZNE configurations with the same total number of shots as the configurations without ZNE (FakeBrisbane) | `zne_equal_shots.csv`, `zne_equal_shots_run.json`, `zne_equal_shots_log.txt` | Sec. V-B, VI-B |
+| `scripts/run_zne_equal_shots.py` | A(p) and R(p) of the ZNE configurations with the same total number of shots as the configurations without ZNE (FakeBrisbane) | `zne_equal_shots.csv`, `zne_equal_shots_run.json`, `zne_equal_shots_log.txt` | Sec. IV, V-B |
 | `scripts/classical_control.py` | Feasible attack on logistic regression, random forest and VQC with the same inputs | `classical_control.csv`, `classical_control.json`, `classical_control_log.txt` | Figure `classical_control` |
 | `scripts/classical_control_matched_fpr.py` | Same comparison with all models at the same validation false positive rate | `classical_control_matched_fpr.csv`, `classical_control_matched_fpr_run.json`, `classical_control_matched_fpr_log.txt` | Figure `classical_control` |
 | `scripts/tuned_classical_control.py` | Feasible attack on logistic regression, random forest and gradient boosting tuned by cross-validation on the training rows, same inputs | `tuned_classical_control.csv`, `tuned_classical_control_run.json`, `tuned_classical_control_log.txt` | Sec. IV-C, VI-F, Table VI |
@@ -294,6 +294,8 @@ docstrings)
 | `scripts/dedup_sensitivity.py` | Sensitivity of the cleaning to the deduplication key (counts only) | none | Appendix A (duplicate key check) |
 | `scripts/paired_test_adaptive.py` | Paired test and bootstrap intervals, over flows and over distinct input vectors, of the readout vs no-mitigation difference of the stronger adaptive attack | `paired_test_adaptive.csv`, `paired_test_adaptive_run.json`, `paired_test_adaptive_log.txt` | Sec. VI-E |
 | `scripts/tuned_union_check.py` | Union of searches of the feasible attack (as in `rf_feasible_breakdown.py`) on the tuned random forest and gradient boosting | `tuned_union_check.csv`, `tuned_union_check_run.json`, `tuned_union_check_log.txt` | Sec. VI-F, Table VI |
+| `scripts/dump_per_flow_qem.py` | Regenerate and store the per-flow scores behind the stored aggregates of the main FakeBrisbane cells (lambda 0, 16, 24; no mitigation, readout, readout plus Richardson ZNE), checked against `a_of_p_seeds.csv` and `r_of_p_seeds.csv` | `per_flow_qem.npz`, `per_flow_qem_run.json`, `per_flow_qem_log.txt` | Sec. V-B, V-C (paired 95% intervals) |
+| `scripts/paired_bootstrap_qem.py` | Paired bootstrap (10,000 replicates, over flows and over distinct input vectors) of seven differences in AUC, R and floor ASR between QEM configurations, read from `per_flow_qem.npz` | `paired_bootstrap_qem.json`, `paired_bootstrap_qem_log.txt` | Sec. V-B, V-C (paired 95% intervals) |
 
 **Figures**
 
@@ -313,16 +315,15 @@ MIT. See `LICENSE`.
 ```bibtex
 @misc{villagomez2026qmlids,
   author = {Villag{\'o}mez Rom{\'a}n, Mariano},
-  title  = {Does Quantum Error Mitigation Trade Adversarial Robustness for Detection Performance?
-            An Evaluation of a Variational Quantum Intrusion Detector Under Simulated Device Noise},
+  title  = {Quantum Error Mitigation and Adversarial Robustness of a Variational Quantum Intrusion
+            Detector Under Device Noise},
   year   = {2026},
   note   = {Manuscript in preparation}
 }
 ```
 
-M. Villagómez Román, "Does Quantum Error Mitigation Trade Adversarial Robustness for Detection
-Performance? An Evaluation of a Variational Quantum Intrusion Detector Under Simulated Device Noise,"
-2026. Manuscript in preparation.
+M. Villagómez Román, "Quantum Error Mitigation and Adversarial Robustness of a Variational Quantum Intrusion
+Detector Under Device Noise," 2026. Manuscript in preparation.
 
 Dataset: N. Moustafa and J. Slay, "UNSW-NB15: a comprehensive data set for network intrusion
 detection systems (UNSW-NB15 network data set)," Military Communications and Information Systems

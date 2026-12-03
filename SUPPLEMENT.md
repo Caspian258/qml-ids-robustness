@@ -1,8 +1,7 @@
 # Supplement
 
-Supplementary material for the paper *Does Quantum Error Mitigation Trade
-Adversarial Robustness for Detection Performance? An Evaluation of a
-Variational Quantum Intrusion Detector Under Simulated Device Noise*
+Supplementary material for the paper *Quantum Error Mitigation and Adversarial
+Robustness of a Variational Quantum Intrusion Detector Under Device Noise*
 (M. Villagómez Román, 2026). The paper cites this file as "supplement".
 All numbers are on the evaluation set unless stated otherwise.
 
@@ -12,7 +11,7 @@ All numbers are on the evaluation set unless stated otherwise.
 
 We repeated the ZNE configurations with 1,365 shots per noise factor (4,095 in
 total), after an external review and with a rule written before the run. The
-three statements on ZNE in Section VI-B of the paper keep their direction, and
+three statements on ZNE in Section V-B of the paper keep their direction, and
 the gaps grow.
 
 - At λ = 16, readout plus Richardson ZNE has an AUC of 0.719, against 0.789 for
@@ -166,6 +165,10 @@ attacks that the VQC detects.
     shots, and ZNE with an equal total of shots were added after an external
     review.
   - The paired bootstrap was added after a second external review.
+
+### Use of the test data
+
+We scored test data three times: the full-feature classical baselines on the full clean test set (2026-10-27), the Phase 1 models on the 10,000-row test subsample (2026-10-28), and the final noise and attack run on the same subsample (2026-10-30). We took design decisions between these runs. The final run had a protocol and four replication criteria committed before it, but the criteria were written after we had seen the evaluation-set results and the Phase 1 test scores. It is therefore a replication check on a previously used subsample, not a clean held-out test. The FakeCairoV2 run and the adaptive attack use the evaluation set only.
 
 ## S3. Additional figures
 
