@@ -40,7 +40,7 @@ files, with these exact names, in `data/raw/`:
 Both files start with a UTF-8 byte order mark (BOM). Read them with `encoding="utf-8-sig"`;
 otherwise the first column name is read as `\ufeffid` instead of `id` by tools that do not
 remove the BOM (pandas `read_csv` with the default encoding removes it). The raw data is not
-stored in git and is never modified.
+stored in git and is never modified. This repository does not redistribute UNSW-NB15: download it from the official page and follow its terms of use.
 
 Build the processed data (cleaning, train/validation split and encoding):
 
